@@ -1,0 +1,17 @@
+manifest: data/adaptation_targets.csv
+system: complex_id
+graphs: prepared/graphs
+paths: prepared/paths
+evaluation_bank: data/held_out_poses.npz
+checkpoint: checkpoints/epoch_0400.pt
+output: runs/adapted
+device: cuda
+seed: 42
+exposures: 3000
+batch_size: 2
+learning_rate: 0.0005
+weight_decay: 0.0001
+gradient_clip: 0.5
+ema_decay: 0.999
+warmup_updates: 50
+checkpoint_exposures: [100, 500, 1000, 2000, 3000]

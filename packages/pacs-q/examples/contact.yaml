@@ -1,0 +1,29 @@
+system:
+  topology: demo_inputs/system.prmtop
+  coordinates: demo_inputs/init.npz
+sampling:
+  cycles: 2
+  candidates: 2
+  md_length_ps: 0.008
+engine:
+  type: openmm
+  simulation:
+    ensemble: NVT
+    nonbonded_method: CutoffPeriodic
+  platform:
+    name: Reference
+selection:
+  type: contact
+  group1:
+  - 0
+  - 1
+  - 2
+  group2:
+  - 3
+  - 4
+  - 5
+  objective: maximize
+output:
+  directory: results_contact
+  trajectory_interval_ps: 0.002
+  strip_water: false

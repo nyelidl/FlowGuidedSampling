@@ -1,0 +1,10 @@
+-r ../requirements.txt
+--only-binary torch,torch-cluster,torch-scatter
+--extra-index-url https://download.pytorch.org/whl/cpu
+--find-links https://data.pyg.org/whl/torch-2.11.0+cpu.html
+torch==2.11.0+cpu
+torch-cluster==1.6.3+pt211cpu
+torch-scatter==2.1.2+pt211cpu
+torch-geometric==2.8.1
+numpy==2.2.6
+ParmEd==4.3.1

@@ -1,0 +1,438 @@
+{
+  "manual": [
+    "User manual",
+    "ユーザーマニュアル",
+    "用户手册",
+    "คู่มือผู้ใช้"
+  ],
+  "headers": [
+    [
+      "Key",
+      "Type",
+      "Default",
+      "Unit",
+      "Range or choices"
+    ],
+    [
+      "キー",
+      "型",
+      "既定値",
+      "単位",
+      "範囲または選択肢"
+    ],
+    [
+      "键",
+      "类型",
+      "默认值",
+      "单位",
+      "范围或选项"
+    ],
+    [
+      "คีย์",
+      "ชนิด",
+      "ค่าเริ่มต้น",
+      "หน่วย",
+      "ช่วงหรือตัวเลือก"
+    ]
+  ],
+  "chapters": [
+    {
+      "title": [
+        "How PaCS-Q selects a trajectory",
+        "PaCS-Q のしくみ",
+        "PaCS-Q 如何选择轨迹",
+        "การทำงานของ PaCS-Q"
+      ],
+      "body": [
+        "Each cycle starts several short MD trajectories from the same structure. PaCS-Q scores the saved frames and uses the selected frame to start the next cycle. Choose a selection rule that matches the motion you want to follow, such as a decrease in the distance between a ligand and its binding pocket.\n\n| Task | Command |\n|---|---|\n| Run classical MD with OpenMM or AMBER | `pacs_q_md` |\n| Run AMBER QM/MM with `sander` or `sander.MPI` | `pacs_q` |\n| Run FM-PaCS-MD with OpenMM | `pacs_q_fm` |\n| Prepare inputs, check progress or merge trajectories | `pacs_q_tool` |\n\nTo apply a steering force during MD, use [FM-SMD](../../fm-smd/README.md).",
+        "PaCS-Q は同じ構造から短い分子動力学（MD）シミュレーションを複数実行します。保存した全フレームを集団変数（CV）の値で順位付けし、選んだ 1 フレームを次のサイクルの出発点にします。\n\n- `pacs_q_md` で OpenMM または AMBER の古典 MD を実行します。\n- `pacs_q` で AMBER の `sander` または `sander.MPI` を使って QM/MM MD を実行します。\n- `pacs_q_fm` で OpenMM を使って FM-PaCS-MD を実行します。\n- `pacs_q_tool` で設定の作成と確認、進捗の確認、軌道の結合を行います。\n\nMD 中に力を加えてリガンドを誘導するには [FM-SMD](../../fm-smd/README.md) を使います。",
+        "每轮模拟从同一构象出发，生成多条短程 MD 轨迹。PaCS-Q 对各条轨迹中保存的帧打分，选出下一轮的起始构象。例如，研究配体进入口袋的过程时，可以选择配体与口袋中心距离最短的那一帧。\n\n| 任务 | 命令 |\n|---|---|\n| 用 OpenMM 或 AMBER 运行经典 MD | `pacs_q_md` |\n| 用 `sander` 或 `sander.MPI` 运行 AMBER QM/MM | `pacs_q` |\n| 用 OpenMM 运行 FM-PaCS-MD | `pacs_q_fm` |\n| 准备输入、查看进度或合并轨迹 | `pacs_q_tool` |\n\n如果想在模拟过程中持续施加牵引力，请使用 [FM-SMD](../../fm-smd/README.md)。",
+        "ในแต่ละรอบ PaCS-Q จำลองพลวัตเชิงโมเลกุล (MD) ช่วงสั้น ๆ หลายวิถีจากโครงสร้างตั้งต้นเดียวกัน จากนั้นจะจัดอันดับเฟรมที่บันทึกไว้ทั้งหมดตามค่าตัวแปรรวม (CV) แล้วเลือกหนึ่งเฟรมเป็นจุดเริ่มต้นของรอบถัดไป\n\n- `pacs_q_md` รัน MD แบบคลาสสิกด้วย OpenMM หรือ AMBER\n- `pacs_q` รัน QM/MM MD ด้วย `sander` หรือ `sander.MPI` ของ AMBER\n- `pacs_q_fm` รัน FM-PaCS-MD ด้วย OpenMM\n- `pacs_q_tool` สร้างและตรวจไฟล์ตั้งค่า ดูความคืบหน้า และรวมวิถี\n\nหากต้องการใช้แรงดึงลิแกนด์ระหว่างการจำลอง MD ให้ใช้ [FM-SMD](../../fm-smd/README.md)"
+      ]
+    },
+    {
+      "title": [
+        "Installation",
+        "インストール",
+        "安装",
+        "การติดตั้ง"
+      ],
+      "body": [
+        "The [FlowGuidedSampling installer](../../../docs/installation.md) sets up PaCS-Q, FM-Guidance and FM-SMD together with OpenMM. If the environment is already active, go to section 3.\n\nTo install PaCS-Q separately, use Python 3.10 or later on a POSIX system with file locking. Run the commands below from `packages/pacs-q` and choose one installation option. AMBER and MPI use executables from your `PATH`. To run FM-PaCS-MD, use Python 3.11 or later and the [PyTorch and PyG dependencies for FM-Guidance](../../fm-guidance/docs/installation.md).",
+        "[FlowGuidedSampling のインストーラー](../../../docs/installation.md)で PaCS-Q、FM-Guidance、FM-SMD と OpenMM をまとめてインストールできます。仮想環境を有効にしたら、第 3 章に進んでください。\n\nPaCS-Q を個別にインストールする場合は、ファイルロックに対応した POSIX 環境と Python 3.10 以降を用意し、`packages/pacs-q` に移動します。\n\n- AMBER を使う場合は、使用する AMBER または AmberTools の実行ファイルを `PATH` に追加します。MPI で実行する場合はランチャーも用意します。\n- OpenMM で古典 MD を実行する場合は `.[openmm]` を選びます。\n- FM-PaCS-MD を実行する場合は Python 3.11 以降と `.[fm]` が必要です。PyTorch のバージョンに合う `torch-cluster` と `torch-scatter` を使います。",
+        "[安装 FlowGuidedSampling](../../../docs/installation.md) 时会一并安装 PaCS-Q、FM-Guidance、FM-SMD 和 OpenMM。激活环境后，可直接从第 3 节开始。\n\n单独安装 PaCS-Q 时，请在支持文件锁的 POSIX 系统中使用 Python 3.10 或更高版本。进入 `packages/pacs-q`，创建虚拟环境后，按模拟类型选择一种安装方式。使用 AMBER 或 MPI 时，请先将相应程序加入 `PATH`。运行 FM-PaCS-MD 需要 Python 3.11 或更高版本，以及 [FM-Guidance 所需的 PyTorch 和 PyG 扩展](../../fm-guidance/docs/installation.md)。",
+        "[ตัวติดตั้ง FlowGuidedSampling](../../../docs/installation.md) จะติดตั้ง PaCS-Q, FM-Guidance และ FM-SMD พร้อมกับ OpenMM เมื่อเปิดใช้งานสภาพแวดล้อมเสมือนแล้ว ให้ไปที่หัวข้อ 3\n\nหากต้องการติดตั้ง PaCS-Q แยกต่างหาก ให้ใช้ Python 3.10 ขึ้นไปบนระบบ POSIX ที่รองรับการล็อกไฟล์ เข้าไปที่ `packages/pacs-q` แล้วเลือกตามงานที่จะรัน\n\n- AMBER — เพิ่มตำแหน่งโปรแกรมของ AMBER หรือ AmberTools ใน `PATH` หากใช้ MPI ให้ติดตั้งตัวเรียกใช้ MPI ด้วย\n- MD แบบคลาสสิกบน OpenMM — เลือก `.[openmm]`\n- FM-PaCS-MD — ใช้ Python 3.11 ขึ้นไปและเลือก `.[fm]` ติดตั้ง `torch-cluster` และ `torch-scatter` รุ่นที่เข้ากับ PyTorch ที่ใช้"
+      ]
+    },
+    {
+      "title": [
+        "Run a distance-guided example",
+        "距離を使ってフレームを選ぶ",
+        "用距离引导完成第一次模拟",
+        "ลองเลือกเฟรมตามระยะทาง"
+      ],
+      "body": [
+        "Run the six-atom OpenMM example from `packages/pacs-q`. It takes two cycles, with two trajectories per cycle. PaCS-Q selects the frame with the shortest distance between the two atom groups.\n\nOpen `examples/results_distance/progress.dat` to see the initial distance and the value selected in each cycle. After merging, load `analysis/merged_topology.pdb` and `analysis/merged.dcd` together from the results directory.",
+        "仮想環境を有効にし、`packages/pacs-q` で次のコマンドを実行します。`examples/distance.yaml` には 6 原子の系が設定されています。OpenMM で各サイクルに 2 本ずつ、計 2 サイクルの MD を行い、2 つの原子群の中心間距離が最も短いフレームを選びます。\n\n各サイクルの距離は `examples/results_distance/progress.dat` で確認できます。`merge` の後、同じ結果ディレクトリの `analysis/merged_topology.pdb` と `analysis/merged.dcd` を一緒に開くと、選択した経路をたどれます。",
+        "在 `packages/pacs-q` 目录下运行这个六原子 OpenMM 示例。模拟共两轮，每轮生成两条轨迹，选出两组原子之间距离最短的帧。\n\n打开 `examples/results_distance/progress.dat`，可以看到初始距离和每轮选中构象的距离。合并后，在结果目录下同时加载 `analysis/merged_topology.pdb` 和 `analysis/merged.dcd` 即可查看轨迹。",
+        "เปิดใช้งานสภาพแวดล้อมเสมือนแล้วรันคำสั่งใน `packages/pacs-q` ตัวอย่าง `examples/distance.yaml` ใช้ OpenMM จำลองระบบ 6 อะตอมเป็นเวลา 2 รอบ รอบละ 2 วิถี ในแต่ละรอบ PaCS-Q จะเลือกเฟรมที่จุดศูนย์กลางของอะตอมสองกลุ่มอยู่ใกล้กันที่สุด\n\nดูระยะทางในแต่ละรอบได้ที่ `examples/results_distance/progress.dat` หลังจากรัน `merge` ให้เปิด `analysis/merged_topology.pdb` คู่กับ `analysis/merged.dcd` ในโฟลเดอร์ผลลัพธ์เดียวกันเพื่อดูเส้นทางที่เลือกไว้"
+      ]
+    },
+    {
+      "title": [
+        "Configure your system in YAML",
+        "YAML 設定ファイルの作成",
+        "用 YAML 配置自己的体系",
+        "สร้างไฟล์ตั้งค่า YAML"
+      ],
+      "body": [
+        "Use `pacs_q_tool list` to see the selection methods and `info` to inspect their parameters. Generate a template with `init`, replace the `REQUIRED` entries, then run `check`. Paths are relative to the YAML file.\n\n- Set `engine.type` and `selection.type` to choose the MD engine and selection rule. Use each key only once.\n- Set `md_length_ps` to the length of **one** trajectory. Each cycle runs `candidates` trajectories. Choose output intervals that are whole multiples of the integration step. The trajectory interval must divide the trajectory length evenly.\n- Specify atom groups with an MDAnalysis expression, an AMBER mask starting with `:`, `@` or `!`, or an ordered list of zero-based atom indices.\n- With `--config`, you can override cycles (`-cy`), trajectories per cycle (`-cd`), topology (`-p`), starting coordinates (`-c`) and the output directory (`-d`).\n\nIn the tables, `*` marks a required value and `null` leaves the option unset. Templates may supply their own values. For example, the FM template uses 10 ps trajectories, a 0.2 ps output interval and NVT dynamics with a friction coefficient of 2 ps⁻¹.",
+        "`pacs_q_tool list` で選択方法を調べ、`info` で各パラメーターを確認します。`init` でひな形を作成したら、`REQUIRED` を入力ファイルや原子の選択式に置き換え、`check` で確認します。相対パスの基準は YAML ファイルのあるディレクトリです。\n\n- **入力項目**　表の `*` は必須項目です。`null` の扱いは項目によって異なり、自動設定または機能の無効化を表します。定義のないキーや重複したキーは使えません。\n- **計算条件**　`engine.type` で MD エンジン、`selection.type` で選択方法を指定します。`md_length_ps` は候補軌道 1 本の長さです。出力間隔は積分時間刻みの整数倍とし、軌道の保存間隔で候補軌道の長さを割り切れるようにします。\n- **原子の指定**　MDAnalysis の選択式、`:`、`@`、`!` で始まる AMBER マスク、または 0 から始まる原子番号のリストを使います。リストには使用する順に番号を並べます。\n- **コマンドラインでの変更**　`--config` と併用すると、`-cy`、`-cd`、`-p`、`-c`、`-d` の指定が YAML に優先します。`-cf` などの旧形式のオプションは第 12 章を参照してください。\n\nFM のひな形では候補軌道を 10 ps、保存間隔を 0.2 ps とし、NVT で摩擦係数を 2 ps⁻¹ に設定しています。",
+        "用 `pacs_q_tool list` 查看可选方法，用 `info` 查看参数。用 `init` 生成模板后，先填好标有 `REQUIRED` 的项目，再用 `check` 检查配置。相对路径均以 YAML 文件所在目录为起点。\n\n- 用 `engine.type` 指定 MD 引擎，用 `selection.type` 指定选择方法。同一层级的键名不能重复。\n- `md_length_ps` 是**每条轨迹**的时长，`candidates` 是每轮的轨迹数。输出间隔应为积分步长的整数倍，且轨迹时长应能被存帧间隔整除。\n- 原子组可用 MDAnalysis 选择表达式、以 `:`、`@` 或 `!` 开头的 AMBER 掩码，或从 0 开始的有序原子索引列表指定。\n- 使用 `--config` 时，命令行参数可以覆盖 YAML 中的总轮数（`-cy`）、每轮轨迹数（`-cd`）、拓扑（`-p`）、起始坐标（`-c`）和输出目录（`-d`）。\n\n下表中，`*` 表示必填，`null` 表示未指定。模板中已填写的值优先于表中的默认值。例如，FM 模板采用 NVT 系综，每条轨迹长 10 ps，每 0.2 ps 保存一帧，摩擦系数为 2 ps⁻¹。",
+        "ใช้ `pacs_q_tool list` เพื่อดูวิธีเลือกเฟรม และ `info` เพื่อดูพารามิเตอร์ของแต่ละวิธี สร้างไฟล์ต้นแบบด้วย `init` แทนที่ `REQUIRED` ด้วยพาธไฟล์หรือนิพจน์เลือกอะตอม แล้วตรวจด้วย `check` พาธสัมพัทธ์เริ่มจากโฟลเดอร์ที่เก็บไฟล์ YAML\n\n- **คีย์** ช่องที่มี `*` ในตารางต้องระบุค่า ส่วน `null` หมายถึงให้โปรแกรมกำหนดค่าเองหรือปิดตัวเลือกนั้น ขึ้นอยู่กับพารามิเตอร์ ใช้เฉพาะคีย์ที่กำหนดไว้และอย่าใส่คีย์ซ้ำ\n- **การจำลอง** เลือกเอนจินด้วย `engine.type` และวิธีเลือกเฟรมด้วย `selection.type` ระบุความยาวของแต่ละวิถีใน `md_length_ps` กำหนดช่วงเวลาเขียนผลให้ตรงกับจำนวนก้าวการอินทิเกรตเต็มก้าว และให้ระยะเวลาของแต่ละวิถีหารด้วยช่วงเวลาบันทึกเฟรมลงตัว\n- **กลุ่มอะตอม** ใช้นิพจน์ของ MDAnalysis, AMBER mask ที่ขึ้นต้นด้วย `:`, `@` หรือ `!` หรือรายการดัชนีอะตอมที่เริ่มนับจาก 0 เรียงตามลำดับที่ต้องการ\n- **การเปลี่ยนค่าจากบรรทัดคำสั่ง** เมื่อใช้ร่วมกับ `--config` ค่าที่ระบุใน `-cy`, `-cd`, `-p`, `-c` และ `-d` จะมีผลแทนค่าใน YAML ส่วนตัวเลือกแบบเดิม เช่น `-cf` ดูได้ในบทที่ 12\n\nไฟล์ต้นแบบ FM กำหนดความยาววิถีละ 10 ps บันทึกเฟรมทุก 0.2 ps และใช้ NVT ที่สัมประสิทธิ์แรงเสียดทาน 2 ps⁻¹"
+      ]
+    },
+    {
+      "title": [
+        "Choose a selection method",
+        "フレームの選択方法",
+        "选择集体变量和筛选方式",
+        "วิธีเลือกเฟรม"
+      ],
+      "body": [
+        "Choose one collective variable (CV) per run. Set `objective` to `minimize` for the smallest value, `maximize` for the largest or `target` for the value closest to `target`. For a periodic CV, specify `period` in the same units as the target. FM always selects the largest projection.\n\nUse the examples below as starting points. Files under `demo_inputs/` are included. For examples that use `inputs/`, supply your own system and adjust the atom selections.",
+        "1 回の実行につき、フレームの選択に使う CV を 1 つ指定します。`selection.objective` で選択の基準を決めます。\n\n- `minimize` は CV が最小のフレームを選びます。\n- `maximize` は CV が最大のフレームを選びます。FM ではこの設定を使います。\n- `target` は指定した `target` に最も近いフレームを選びます。周期的な CV には、CV と同じ単位で周期 `period` を指定できます。\n\nほかの CV も同時に記録するには、第 7 章の `observables` を使います。",
+        "每次模拟用一个集体变量（CV）选择构象。将 `objective` 设为 `minimize` 取最小值，设为 `maximize` 取最大值，或设为 `target` 选取最接近目标值 `target` 的帧。周期性变量可用 `period` 指定周期，单位与目标值相同。FM 始终选取投影最大的帧。\n\n下面的示例中，`demo_inputs/` 下的文件已随软件附带。路径以 `inputs/` 开头的示例需要换成你自己的体系文件，并相应调整原子选择。",
+        "เลือก CV หนึ่งตัวสำหรับจัดอันดับเฟรมในแต่ละงาน แล้วตั้งค่า `selection.objective` ตามเกณฑ์ที่ต้องการ\n\n- `minimize` เลือกเฟรมที่มีค่า CV ต่ำสุด\n- `maximize` เลือกเฟรมที่มีค่า CV สูงสุด ใช้ค่านี้เสมอเมื่อเลือกด้วย FM\n- `target` เลือกเฟรมที่มีค่า CV ใกล้กับค่า `target` ที่กำหนดที่สุด สำหรับ CV ที่มีคาบ ให้ระบุ `period` ในหน่วยเดียวกับ CV ได้\n\nหากต้องการบันทึกค่า CV อื่นไปพร้อมกัน ให้ดู `observables` ในบทที่ 7"
+      ]
+    },
+    {
+      "title": [
+        "Set up the MD engine",
+        "MD エンジンの設定",
+        "设置 MD 引擎",
+        "ตั้งค่าเอนจิน MD"
+      ],
+      "body": [
+        "**OpenMM.** Use Verlet for NVE and Langevin or LangevinMiddle for NVT or NPT. For NPT, choose a periodic nonbonded method. The Monte Carlo barostat defaults to 1 bar and attempts a volume change every 25 steps. For PME, check the box dimensions and cutoff.\n\nSelect `CUDA` or `OpenCL` for GPU runs and `CPU` or `Reference` for CPU runs. Quote the device index, for example `device_index: \"0\"`. Set the initial and candidate velocity policies separately to reuse velocities or draw new ones at the chosen temperature. Energy logs and temporary checkpoints can have their own output intervals.\n\n**AMBER and QM/MM.** Set `md_input` to the AMBER input file. Match `md_length_ps` to `nstlim × dt` and `trajectory_interval_ps` to `ntwx × dt`. The examples below use `pmemd.cuda` for classical MD and `sander` for QM/MM.",
+        "**OpenMM**　`engine.simulation` でアンサンブルと積分法を指定します。NVE には `verlet`、NVT と NPT には `langevin` または `langevin_middle` を使います。NPT では非結合相互作用に周期境界条件が必要です。既定の圧力は 1 bar で、25 ステップごとにモンテカルロ法で体積の変更を試みます。PME を使う場合は、周期セルの大きさに合わせてカットオフを設定します。\n\n- `engine.platform.name` は GPU なら `CUDA` または `OpenCL`、CPU なら `CPU` または `Reference` を選びます。GPU 番号は `device_index: \"0\"` のように文字列で指定します。\n- `initial_velocities` は初期構造の速度、`candidate_velocities` は各候補軌道の開始時の速度を決めます。`input` で元の速度を使い、`thermal` で設定温度に応じて速度を生成します。`random_seed` は速度の生成、積分器、圧力制御に使われます。\n\n**AMBER と QM/MM**　`executable` で実行プログラム、`md_input` で AMBER 入力ファイルを指定します。`md_length_ps` は `nstlim × dt`、`trajectory_interval_ps` は `ntwx × dt` に合わせます。QM/MM の例では `sander` を使います。",
+        "**OpenMM** 在 NVE 系综下使用 Verlet 积分器，在 NVT 或 NPT 系综下使用 Langevin 或 LangevinMiddle。NPT 需要周期性非键相互作用，蒙特卡洛压强耦合器默认设为 1 bar，每 25 步尝试改变一次体积。使用 PME 时，请检查晶胞尺寸和截断距离。\n\n在 GPU 上运行可选择 `CUDA` 或 `OpenCL`，在 CPU 上可选择 `CPU` 或 `Reference`。设备编号用引号括起，例如 `device_index: \"0\"`。初始构象和各条候选轨迹可以分别选择沿用已有速度，或按设定温度重新分配速度。能量日志和临时检查点可分别设置保存间隔。\n\n**AMBER 和 QM/MM** 使用 `md_input` 指定 AMBER 输入文件。将 `md_length_ps` 设为 `nstlim × dt`，将 `trajectory_interval_ps` 设为 `ntwx × dt`。下方的经典 MD 和 QM/MM 示例分别使用 `pmemd.cuda` 和 `sander`。",
+        "**OpenMM** เลือกเอนเซมเบิลและวิธีอินทิเกรตใน `engine.simulation` ใช้ `verlet` สำหรับ NVE และ `langevin` หรือ `langevin_middle` สำหรับ NVT และ NPT เมื่อใช้ NPT ให้คำนวณอันตรกิริยาแบบไม่เกิดพันธะภายใต้เงื่อนไขขอบเขตแบบคาบ ค่าเริ่มต้นของความดันคือ 1 bar โดยบารอสแตตแบบมอนติคาร์โลจะลองปรับปริมาตรทุก 25 ก้าว หากใช้ PME ให้กำหนดระยะตัดให้เหมาะกับขนาดเซลล์\n\n- ตั้ง `engine.platform.name` เป็น `CUDA` หรือ `OpenCL` สำหรับ GPU และ `CPU` หรือ `Reference` สำหรับ CPU ระบุหมายเลข GPU เป็นข้อความ เช่น `device_index: \"0\"`\n- เลือกความเร็วที่ใช้กับโครงสร้างตั้งต้นด้วย `initial_velocities` และความเร็วเมื่อเริ่มแต่ละวิถีด้วย `candidate_velocities` ค่า `input` ใช้ความเร็วที่มีอยู่ ส่วน `thermal` สุ่มความเร็วตามอุณหภูมิที่กำหนด ค่า `random_seed` ควบคุมการสุ่มความเร็ว การอินทิเกรต และการควบคุมความดัน\n\n**AMBER และ QM/MM** ระบุโปรแกรมใน `executable` และไฟล์อินพุต AMBER ใน `md_input` ตั้ง `md_length_ps` ให้เท่ากับ `nstlim × dt` และ `trajectory_interval_ps` ให้เท่ากับ `ntwx × dt` ตัวอย่าง QM/MM ใช้ `sander`"
+      ]
+    },
+    {
+      "title": [
+        "Run FM-PaCS-MD with PaCS-Q",
+        "PaCS-Q で FM-PaCS-MD を実行する",
+        "用 PaCS-Q 运行 FM-PaCS-MD",
+        "รัน FM-PaCS-MD ด้วย PaCS-Q"
+      ],
+      "body": [
+        "FM-PaCS-MD uses flow matching (FM) to select a frame from each cycle of parallel cascade selection MD.\n\nAt the start of each cycle, FM-Guidance predicts a direction for each ligand heavy atom at flow time `t = 0`. OpenMM then runs short trajectories without an FM bias. PaCS-Q aligns each frame to the starting protein, projects the ligand displacement onto the predicted field and selects the largest projection. This step requires neither a pocket center nor a reference ligand pose.\n\nFor a complete example with a pretrained model and prepared inputs, follow the [5TI7 walkthrough](../../../docs/5ti7.md).",
+        "FM-PaCS-MD では、フローマッチング（FM）を使って各サイクルの候補から 1 フレームを選びます。\n\n各サイクルの開始時に、FM-Guidance がリガンドの各重原子の移動方向を 1 回だけ予測します。モデルの時刻は毎回 `t = 0` です。OpenMM は FM によるバイアス力を加えずに MD を実行します。\n\nPaCS-Q はタンパク質を基準に各フレームを開始構造に重ね、リガンド重原子の変位を予測ベクトル場に射影します。射影の値が最大のフレームが次の出発点になります。選択にはポケットの座標も結合時の参照構造も必要ありません。\n\n[5TI7 の実行例](../../../docs/5ti7.md)では事前学習済みモデルと入力ファイルをまとめて入手できます。",
+        "FM-PaCS-MD 用流匹配（FM）预测的运动方向选择下一轮的起始构象。\n\n每轮开始时，FM-Guidance 根据当前复合物构象，在流时间 `t = 0` 预测每个配体重原子的运动方向。随后，OpenMM 生成多条不施加 FM 偏置的短轨迹。PaCS-Q 将每一帧的蛋白质与本轮起始结构对齐，计算配体位移在预测方向上的投影，选取投影最大的帧。打分时无需指定口袋中心或配体的参考姿势。\n\n[5TI7 示例](../../../docs/5ti7.md)提供了预训练模型和配套输入，可以直接运行。",
+        "FM-PaCS-MD ใช้ทิศทางการเคลื่อนที่ที่ทำนายด้วย flow matching (FM) เพื่อเลือกเฟรมเริ่มต้นของรอบถัดไป\n\nเมื่อเริ่มแต่ละรอบ FM-Guidance จะทำนายทิศทางการเคลื่อนที่ของอะตอมหนักแต่ละอะตอมในลิแกนด์เพียงครั้งเดียว โดยตั้งเวลาของโมเดลไว้ที่ `t = 0` ทุกครั้ง จากนั้น OpenMM จะรัน MD โดยไม่เพิ่มแรงไบแอสจาก FM\n\nPaCS-Q จัดแนวโปรตีนในแต่ละเฟรมให้ซ้อนกับโปรตีนในโครงสร้างต้นรอบ แล้วฉายการกระจัดของอะตอมหนักในลิแกนด์ลงบนสนามเวกเตอร์ที่ทำนายไว้ เฟรมที่มีค่าฉายสูงสุดจะเป็นจุดเริ่มต้นของรอบถัดไป การเลือกเฟรมนี้ไม่ต้องระบุพิกัดของบริเวณจับหรือท่าจับอ้างอิง\n\n[ตัวอย่าง 5TI7](../../../docs/5ti7.md) มีโมเดลที่ฝึกไว้แล้วและไฟล์อินพุตพร้อมใช้"
+      ]
+    },
+    {
+      "title": [
+        "Read the output and resume a run",
+        "結果の読み方と計算の再開",
+        "查看结果和续跑",
+        "อ่านผลและรันงานต่อ"
+      ],
+      "body": [
+        "Read `progress.dat` for the selected value at each cycle. Cycle 0 is the starting structure. Its FM score is `nan` because there is no previous structure to measure displacement from. To track a quantity across cycles, record a distance or RMSD under `observables`.\n\n`Aggregate_MD_ps` counts all candidate trajectories. For example, five 10 ps trajectories add 50 ps per cycle. To see how much of each trajectory contributed to the selected path, use `selected_path_ps` in `analysis/frame_metadata.csv` after merging.\n\nResume with the same inputs and configuration. PaCS-Q restores the last completed cycle from `selected_restart.npz` and repeats any interrupted cycle. To extend the run, increase `sampling.cycles` to the desired **total**.",
+        "`progress.dat` のサイクル 0 は入力構造です。FM の射影は各サイクルの出発点からの変位で決まるため、サイクル 0 では `nan` と表示されます。経路全体で距離や RMSD の変化を追うには `observables` を使います。\n\n- `Aggregate_MD_ps` は全候補の合計計算時間（サイクル数 × 候補数 × 1 本あたりの長さ）です。選択した経路の時間は、結合後の `analysis/frame_metadata.csv` の `selected_path_ps` で確認します。\n- `cycles/` の各サイクルに、全候補のスコア、選択したフレームまでの軌道、および再開用の `selected_restart.npz` が保存されます。\n\n中断後は元の入力と設定で `--resume` を付けて実行します。最後に完了したサイクルから全系の座標、速度、周期セルを復元し、途中のサイクルを同じ乱数シードでやり直します。延長するには `sampling.cycles` を希望する総サイクル数に増やします。",
+        "`progress.dat` 记录每轮选中构象的得分。第 0 轮是起始构象，此时还没有可用于计算位移的前一帧，因此 FM 得分为 `nan`。如需比较不同轮次的构象，可在 `observables` 中记录距离或 RMSD。\n\n`Aggregate_MD_ps` 统计所有候选轨迹的累计时长。例如，每轮生成 5 条 10 ps 的轨迹，累计时长就增加 50 ps。要查看选中路径的实际时长，请在合并轨迹后读取 `analysis/frame_metadata.csv` 中的 `selected_path_ps`。\n\n续跑时沿用原输入和配置。PaCS-Q 从上一轮保存的 `selected_restart.npz` 恢复状态，重新计算中断的那一轮。要延长模拟，将 `sampling.cycles` 增大到期望的**总轮数**即可。",
+        "รอบที่ 0 ใน `progress.dat` คือโครงสร้างที่ใช้เริ่มงาน ค่าฉาย FM คำนวณจากการกระจัดเทียบกับจุดเริ่มต้นของแต่ละรอบ จึงแสดงเป็น `nan` ที่รอบ 0 หากต้องการติดตามระยะทางหรือ RMSD ตลอดเส้นทาง ให้กำหนด `observables`\n\n- `Aggregate_MD_ps` คือเวลาจำลองรวมของทุกวิถี (จำนวนรอบ × จำนวนวิถีต่อรอบ × ระยะเวลาต่อวิถี) ส่วนเวลาตามเส้นทางที่เลือก ดูได้หลังรวมวิถีที่คอลัมน์ `selected_path_ps` ใน `analysis/frame_metadata.csv`\n- โฟลเดอร์ย่อยของแต่ละรอบใน `cycles/` เก็บคะแนนของทุกเฟรม วิถีจนถึงเฟรมที่เลือก และไฟล์ `selected_restart.npz` สำหรับรันต่อ\n\nหากงานหยุดกลางคัน ให้รันด้วยอินพุตและการตั้งค่าเดิมพร้อม `--resume` โปรแกรมจะโหลดพิกัด ความเร็ว และเซลล์ของทั้งระบบจากรอบล่าสุดที่เสร็จแล้ว จากนั้นจะเริ่มรอบที่ค้างไว้ใหม่ด้วยค่าเริ่มต้นของตัวสร้างเลขสุ่มเดิม หากต้องการเพิ่มจำนวนรอบ ให้เปลี่ยน `sampling.cycles` เป็นจำนวนรอบรวมที่ต้องการ"
+      ]
+    },
+    {
+      "title": [
+        "Merge and view the selected path",
+        "軌道の結合と可視化",
+        "合并并查看选中路径",
+        "รวมวิถีและแสดงผล"
+      ],
+      "body": [
+        "Run these commands from the results directory or pass its path with `--run-dir`. The merged trajectory starts at the initial structure and follows each selected branch up to the frame that started the next cycle. PaCS-Q keeps molecules whole across periodic boundaries. Save frames frequently enough to follow each crossing.\n\nOpen `analysis/merged.dcd` with `analysis/merged_topology.pdb`. To trace a frame back to its cycle and candidate, look it up in `analysis/frame_metadata.csv`.",
+        "結果ディレクトリでコマンドを実行するか、`--run-dir` でその場所を指定します。`merge` は初期構造に各サイクルの選択フレームまでの軌道を順に連結し、境界で重複するフレームを除きます。周期境界をまたぐ分子は最小イメージ規約に従ってつなぎ直します。フレーム間で分子の移動を追えるよう、保存間隔は十分短くします。\n\n`analysis/merged_topology.pdb` と `analysis/merged.dcd` を組み合わせて読み込みます。各フレームがどのサイクルのどの候補に由来するかは `analysis/frame_metadata.csv` で確認できます。",
+        "在结果目录中运行下列命令，或用 `--run-dir` 指定结果目录。合并后的轨迹从初始构象开始，每轮只保留选中轨迹从起点到选中帧的片段。合并时程序会将跨越周期边界的分子拼回完整形态。建议缩短存帧间隔，以便跟踪跨越边界的运动。\n\n查看轨迹时，先加载拓扑文件 `analysis/merged_topology.pdb`，再读入 `analysis/merged.dcd`。要查看某一帧来自哪一轮、哪条候选轨迹，请查阅 `analysis/frame_metadata.csv`。",
+        "รันคำสั่งในโฟลเดอร์ผลลัพธ์หรือระบุตำแหน่งด้วย `--run-dir` คำสั่ง `merge` เริ่มจากโครงสร้างตั้งต้นแล้วต่อวิถีของแต่ละรอบจนถึงเฟรมที่เลือก โดยตัดเฟรมซ้ำตรงรอยต่อออก เมื่อโมเลกุลข้ามขอบเซลล์ โปรแกรมจะต่อวิถีให้ต่อเนื่องตามหลักภาพใกล้สุด ควรบันทึกเฟรมถี่พอที่จะติดตามการเคลื่อนที่ข้ามขอบเซลล์ได้\n\nเปิด `analysis/merged_topology.pdb` คู่กับ `analysis/merged.dcd` ดูว่าแต่ละเฟรมมาจากรอบและวิถีใดได้ใน `analysis/frame_metadata.csv`"
+      ]
+    },
+    {
+      "title": [
+        "Remove water or ions from a trajectory",
+        "軌道から水とイオンを除く",
+        "从轨迹中去除水或离子",
+        "ตัดน้ำและไอออนออกจากวิถี"
+      ],
+      "body": [
+        "To keep a full trajectory for later analysis, leave `strip_water` and `strip_ions` at `false` and remove solvent when merging. To save disk space during the simulation, enable these options under `output`. Atoms omitted when saving cannot be recovered from the trajectory.\n\n`strip_water` removes recognized water residues. For ions, list the residue names under `removable_ions` or pass `--removable-ion` when merging. Include only the bulk ions you want to remove. Scoring and restart files always use the full system.",
+        "水とイオンは既定で軌道に含まれます。保存時に除く場合は `output` で指定します。\n\n- `strip_water: true` で水として認識された残基を除きます。\n- `strip_ions: true` を使う場合は、除くイオンの残基名を `removable_ions` に列挙します。構造を支える金属イオンはリストに含めないでください。\n\n保存時に除いた原子は、後で軌道に戻せません。解析用の軌道だけを軽くするには、`merge` に `--strip-water`、または `--strip-ions` と `--removable-ion` を指定します。どちらの場合も、CV の計算と再開用データには全系を使います。",
+        "如果后续分析还需要完整轨迹，保留 `strip_water` 和 `strip_ions` 的默认值 `false`，在合并时再去除溶剂。如果希望节省磁盘空间，可以在 `output` 中提前开启这两项设置。保存时省略的原子无法从轨迹中恢复。\n\n`strip_water` 会去除程序识别出的水残基。要去除离子，在 `removable_ions` 中列出相应的残基名，或在合并时使用 `--removable-ion`。只列出要移除的体相离子，以免误删结构金属。构象打分和续跑始终使用完整体系。",
+        "ตามค่าเริ่มต้น วิถีที่บันทึกจะมีทั้งน้ำและไอออน หากต้องการตัดออกตอนบันทึก ให้ตั้งค่าใน `output`\n\n- `strip_water: true` ตัดเรซิดิวที่โปรแกรมระบุว่าเป็นน้ำ\n- เมื่อใช้ `strip_ions: true` ให้ใส่ชื่อเรซิดิวของไอออนที่จะตัดออกใน `removable_ions` โดยเว้นไอออนโลหะที่ช่วยคงโครงสร้างไว้\n\nอะตอมที่ตัดออกตอนบันทึกจะกู้คืนจากวิถีภายหลังไม่ได้ หากต้องการลดขนาดเฉพาะไฟล์ที่ใช้วิเคราะห์ ให้ระบุ `--strip-water` หรือใช้ `--strip-ions` ร่วมกับ `--removable-ion` ตอนรัน `merge` ทั้งสองวิธียังคงใช้ข้อมูลทั้งระบบสำหรับคำนวณ CV และบันทึกสถานะสำหรับรันต่อ"
+      ]
+    },
+    {
+      "title": [
+        "Troubleshooting",
+        "トラブルシューティング",
+        "常见问题",
+        "แก้ปัญหาที่พบบ่อย"
+      ],
+      "body": [
+        "| Problem | What to try |\n|---|---|\n| `Required optional dependency not installed` | Activate the environment used for installation. Install the corresponding option in section 2. |\n| Unknown YAML key or engine | Compare your file with a fresh `pacs_q_tool init` template. |\n| CUDA fails to start or runs out of memory | Check the driver, device index and free memory. To run on the CPU, set `engine.platform.name` to `CPU` and, for FM, `selection.device` to `cpu`. |\n| Missing ESM embeddings | Check the sequence cache or set `PACSQ_ESM_WEIGHTS` to the local ESM-2 model. |\n| Ambiguous checkpoint | Specify `weights: ema` or `weights: raw` for that model. |\n| Atom mapping fails | Check the SDF and select one complete ligand residue. Ensure each selected protein residue has N, CA and C atoms. Use an explicit atom map if the match is ambiguous. |\n| Ambiguous periodic center | Choose a compact group or a single reference plane and check the box vectors. |\n| DCD atom count mismatch | Load the PDB created in the same merge. |\n| Input or version mismatch on restart | Restore the original files and software version. For changed inputs, choose a new output directory. |",
+        "- **`Required optional dependency not installed`** — 第 2 章で該当するパッケージをインストールし、`pacs_q_tool check` を再実行します。\n- **YAML のキーやエンジン名が認識されない** — `pacs_q_tool init` で同じ選択方法とエンジンのひな形を作り、設定を比較します。\n- **CUDA の初期化エラー、メモリ不足** — ドライバー、GPU 番号、空きメモリを確認します。CPU を使う場合は、OpenMM の `engine.platform.name` に `CPU`、FM の `selection.device` に `cpu` を指定します。\n- **ESM 埋め込みが見つからない** — `esm_cache` に該当配列のファイルがあるか確認するか、`esm_weights` でローカルの重みを指定します。\n- **重みの種類を判定できない** — チェックポイントに合わせて `weights` に `ema` または `raw` を指定します。\n- **原子の対応付けに失敗する** — SDF の結合と立体化学、リガンド残基の選択範囲、タンパク質の主鎖原子（N、CA、C）を確認します。複数の対応が残る場合は `mapping` で指定します。\n- **周期境界下で中心が定まらない** — 参照原子群を 1 つの面や近接した原子の集まりに絞り、周期セルの形状と大きさを確認します。\n- **原子数が一致しない** — DCD と同じ `merge` で作成した PDB を読み込みます。\n- **再開時にハッシュやバージョンが一致しない** — 実行時の入力とソフトウェアに戻すか、別の結果ディレクトリで新しく計算を始めます。",
+        "| 问题 | 处理方法 |\n|---|---|\n| 提示 `Required optional dependency not installed` | 先确认已激活安装时的环境，再按第 2 节补装相应依赖。 |\n| 无法识别 YAML 键名或引擎 | 用 `pacs_q_tool init` 生成新模板，对照检查配置。 |\n| CUDA 初始化失败或显存不足 | 检查驱动、设备编号和可用显存。如需改用 CPU，将 `engine.platform.name` 设为 `CPU`，使用 FM 时再将 `selection.device` 设为 `cpu`。 |\n| 缺少 ESM 嵌入 | 检查序列缓存，或用 `PACSQ_ESM_WEIGHTS` 指定本地 ESM-2 权重文件。 |\n| 无法识别模型权重 | 按模型设置 `weights: ema` 或 `weights: raw`。 |\n| 原子映射失败 | 核对 SDF，确保选中了一个完整的配体残基，且蛋白质各残基均有 N、CA 和 C 原子。若仍有多种匹配方式，请指定原子映射。 |\n| 无法确定周期边界下的组中心 | 检查晶胞向量，改用空间上紧凑的原子组或单一参考平面。 |\n| DCD 原子数不符 | 加载与 DCD 同一次合并生成的 PDB。 |\n| 续跑时输入或版本不匹配 | 恢复原始文件和软件版本。若已更改输入，请换用新的输出目录。 |",
+        "- **`Required optional dependency not installed`** — ติดตั้งแพ็กเกจที่ขาดตามบทที่ 2 แล้วรัน `pacs_q_tool check` อีกครั้ง\n- **ไม่พบคีย์ YAML หรือชื่อเอนจิน** — ใช้ `pacs_q_tool init` สร้างไฟล์ต้นแบบสำหรับวิธีเลือกเฟรมและเอนจินเดียวกัน แล้วเทียบกับไฟล์ที่ใช้อยู่\n- **เริ่ม CUDA ไม่ได้หรือหน่วยความจำไม่พอ** — ตรวจไดรเวอร์ หมายเลข GPU และหน่วยความจำที่ว่าง หากต้องการเปลี่ยนไปใช้ CPU ให้ตั้ง `engine.platform.name` เป็น `CPU` สำหรับ OpenMM และ `selection.device` เป็น `cpu` สำหรับ FM\n- **ไม่พบเวกเตอร์ฝังตัวของ ESM** — ตรวจว่า `esm_cache` มีไฟล์ของลำดับกรดอะมิโนที่ใช้ หรือระบุไฟล์น้ำหนักในเครื่องด้วย `esm_weights`\n- **ระบุชนิดของน้ำหนักไม่ได้** — ตั้ง `weights` เป็น `ema` หรือ `raw` ให้ตรงกับเช็กพอยต์\n- **จับคู่อะตอมไม่สำเร็จ** — ตรวจพันธะและสเตอริโอเคมีใน SDF การเลือกเรซิดิวของลิแกนด์ให้ครบ และอะตอมสายหลักของโปรตีน (N, CA, C) หากยังจับคู่ได้หลายแบบ ให้ระบุ `mapping` เอง\n- **หาจุดศูนย์กลางของกลุ่มในเซลล์แบบคาบไม่ได้** — จำกัดกลุ่มอ้างอิงให้อยู่ในระนาบเดียวหรืออยู่ใกล้กัน แล้วตรวจรูปทรงและขนาดเซลล์\n- **จำนวนอะตอมไม่ตรงกัน** — ใช้ PDB ที่สร้างจากคำสั่ง `merge` ครั้งเดียวกับ DCD\n- **ค่าแฮชหรือเวอร์ชันไม่ตรงกันเมื่อรันต่อ** — ใช้ไฟล์อินพุตและซอฟต์แวร์รุ่นเดิม หรือเริ่มงานใหม่ในโฟลเดอร์ผลลัพธ์อื่น"
+      ]
+    },
+    {
+      "title": [
+        "Use existing 1.x inputs",
+        "1.x からの移行",
+        "沿用 1.x 的输入文件",
+        "ย้ายจากเวอร์ชัน 1.x"
+      ],
+      "body": [
+        "Use the original version to finish an existing 1.x run. To merge an older run, keep the full `sum-all.sh` history and supply the starting restart file with `--initial`.\n\nFor a new run with legacy flags, use `-md` for AMBER input, `-qm` for QM/MM input and `-r` for an RMSD reference. With distance selection, `-m b` favors binding and `-m u` favors separation. The OpenMM `-cf` file accepts `temperature`, `pressure`, `timestep`, `friction`, `steps` and `traj_interval`.\n\nIn 2.0, `--resume -cy 150` sets the total to 150 cycles. Use `--rerun -cy 50` to add 50 cycles to a compatible run.",
+        "1.x で始めた計算は元のバージョンで再開します。選択履歴が `sum-all.sh` にすべて残っている場合は、`pacs_q_tool merge` で旧形式の軌道を結合できます。\n\n- `-md` は AMBER 入力、`-qm` は QM/MM 入力、`-r` は RMSD の参照構造を指定します。距離を使うときは結合に `-m b`、解離に `-m u` を使います。\n- 旧形式の OpenMM 設定は `-cf` で読み込みます。`temperature`、`pressure`、`timestep`、`friction`、`steps`、`traj_interval` を同じ階層に記述します。\n- 2.x の計算を延長するには、`--resume -cy N` で総サイクル数を指定するか、`--rerun -cy N` で追加するサイクル数を指定します。\n- 軌道の結合には `cpp.sh` に代わって `pacs_q_tool merge`、一時ファイルの削除には `clean.sh` に代わって `pacs_q_tool clean` を使います。",
+        "已有的 1.x 任务请用原版本续跑。合并旧轨迹时，保留完整的 `sum-all.sh` 记录，并用 `--initial` 指定起始重启文件。\n\n用旧参数启动新模拟时，`-md` 指定 AMBER 输入，`-qm` 指定 QM/MM 输入，`-r` 指定 RMSD 参考结构。按距离选择时，`-m b` 用于结合，`-m u` 用于解离。OpenMM 的 `-cf` 文件支持 `temperature`、`pressure`、`timestep`、`friction`、`steps` 和 `traj_interval`。\n\n在 2.0 中，`--resume -cy 150` 表示续跑至总计 150 轮，`--rerun -cy 50` 表示在兼容的运行记录上再增加 50 轮。",
+        "หากเริ่มงานด้วย 1.x ให้ใช้เวอร์ชันเดิมรันต่อ ถ้า `sum-all.sh` ยังเก็บประวัติการเลือกเฟรมไว้ครบ ให้ใช้ `pacs_q_tool merge` รวมวิถีรูปแบบเดิมได้\n\n- ระบุไฟล์อินพุต AMBER ด้วย `-md` ไฟล์อินพุต QM/MM ด้วย `-qm` และโครงสร้างอ้างอิงสำหรับ RMSD ด้วย `-r` เมื่อใช้ระยะทางเป็นเกณฑ์ ให้เลือก `-m b` สำหรับการจับและ `-m u` สำหรับการแยกออก\n- โหลดการตั้งค่า OpenMM แบบเดิมด้วย `-cf` โดยเขียน `temperature`, `pressure`, `timestep`, `friction`, `steps` และ `traj_interval` ไว้ในระดับเดียวกัน\n- เมื่อต้องการรันงานเวอร์ชัน 2.x ต่อ ใช้ `--resume -cy N` เพื่อกำหนดจำนวนรอบรวม หรือ `--rerun -cy N` เพื่อเพิ่มอีก N รอบ\n- ใช้ `pacs_q_tool merge` แทน `cpp.sh` เพื่อรวมวิถี และ `pacs_q_tool clean` แทน `clean.sh` เพื่อลบไฟล์ชั่วคราว"
+      ]
+    },
+    {
+      "title": [
+        "How to cite the software",
+        "ソフトウェアの引用方法",
+        "如何引用软件",
+        "การอ้างอิงซอฟต์แวร์"
+      ],
+      "body": [
+        "Cite [FlowGuidedSampling](../../../CITATION.cff) for the software and the two papers below for PaCS-Q. For FM-PaCS-MD, also cite the [sampling study](../../../README.md#citation).",
+        "ソフトウェアは [FlowGuidedSampling](../../../CITATION.cff) として引用し、PaCS-Q については以下の 2 報を引用してください。FM-PaCS-MD を使用した場合は、[手法を報告した論文](../../../README.md#citation)も引用してください。",
+        "软件请引用 [FlowGuidedSampling](../../../CITATION.cff)，PaCS-Q 的方法和工具包请引用下方两篇论文。使用 FM-PaCS-MD 时，请同时引用[介绍该方法的论文](../../../README.md#citation)。",
+        "ให้ระบุชื่อซอฟต์แวร์ว่า [FlowGuidedSampling](../../../CITATION.cff) และอ้างอิงบทความทั้งสองเรื่องด้านล่างสำหรับ PaCS-Q หากใช้ FM-PaCS-MD โปรดอ้างอิง[บทความที่นำเสนอวิธีนี้](../../../README.md#citation) ด้วย"
+      ]
+    }
+  ],
+  "methods": {
+    "distance": {
+      "title": [
+        "Distance",
+        "距離",
+        "距离",
+        "ระยะทาง"
+      ],
+      "body": [
+        "Track the distance in Å between the centers of `group1` and `group2`. Use `center1` and `center2` to choose a center of mass or a geometric center for each group. For binding, minimize the distance. For separation, maximize it. With periodic boundaries, PaCS-Q reconstructs each molecule and measures the nearest-image distance.",
+        "`group1` と `group2` の中心間距離（Å）を測ります。`center1` と `center2` にはそれぞれ重心（`mass`）または幾何中心（`geometry`）を指定します。2 群を近づけるには `minimize`、引き離すには `maximize` を選びます。周期境界下では分断された分子をつなぎ直してから、最も近い周期像との距離を求めます。",
+        "计算 `group1` 和 `group2` 的中心距离，单位为 Å。用 `center1` 和 `center2` 分别选择质心或几何中心。研究结合过程可选取距离最小的帧，研究解离过程则可选取距离最大的帧。使用周期边界时，程序先还原完整分子，再计算最近镜像之间的距离。",
+        "วัดระยะทาง (Å) ระหว่างจุดศูนย์กลางของ `group1` กับ `group2` กำหนด `center1` และ `center2` แยกกันได้ โดยเลือกจุดศูนย์กลางมวล (`mass`) หรือจุดศูนย์กลางเรขาคณิต (`geometry`) ใช้ `minimize` เพื่อให้สองกลุ่มเข้าใกล้กัน หรือ `maximize` เพื่อให้ห่างกัน ในระบบแบบคาบ โปรแกรมจะต่อโมเลกุลที่ข้ามขอบเซลล์เข้าด้วยกันก่อนวัดระยะถึงภาพที่ใกล้ที่สุด"
+      ]
+    },
+    "rmsd": {
+      "title": [
+        "RMSD",
+        "RMSD",
+        "RMSD",
+        "RMSD"
+      ],
+      "body": [
+        "Measure the RMSD of `group` from `reference` in Å. By default, the same atoms define the fit and the RMSD. To measure ligand RMSD after fitting the protein, select the ligand in `group` and the protein atoms in `alignment` and `reference_alignment`. Set `reference_group` if the reference uses a different selection.\n\nMatch atom names and order, including symmetry-equivalent atoms. Use `fit: false` only for coordinates already in the same reference frame.",
+        "`group` と参照構造 `reference` のずれを RMSD（Å）で測ります。既定では `group` 自体を等しい重みで剛体フィットします。\n\nタンパク質を重ねた後にリガンドの RMSD を求めるには、`group` にリガンド、`alignment` と `reference_alignment` に対応するタンパク質原子を指定します。参照側でリガンドの選択式が異なる場合は `reference_group` を使います。対称な原子も含め、対応する原子名と順序をそろえてください。`fit: false` はすでに座標系がそろっている場合に使います。",
+        "计算 `group` 相对于 `reference` 的 RMSD，单位为 Å。默认用同一组原子进行结构对齐和 RMSD 计算。若想在蛋白质对齐后计算配体 RMSD，用 `group` 选择配体，用 `alignment` 和 `reference_alignment` 分别选择两个结构中用于对齐的蛋白质原子。参考结构中的配体选择表达式不同时，另设 `reference_group`。\n\n请核对两组原子的名称和顺序，包括对称等价的原子。只有坐标已经对齐时才使用 `fit: false`。",
+        "วัดความเบี่ยงเบนของ `group` จากโครงสร้างอ้างอิง `reference` ด้วยค่า RMSD (Å) ตามค่าเริ่มต้น โปรแกรมจะซ้อนทับ `group` แบบวัตถุแข็งเกร็งโดยให้น้ำหนักอะตอมเท่ากัน\n\nหากต้องการวัด RMSD ของลิแกนด์หลังซ้อนทับโปรตีน ให้เลือกตัวลิแกนด์ใน `group` แล้วระบุอะตอมโปรตีนที่ตรงกันใน `alignment` และ `reference_alignment` ใช้ `reference_group` หากต้องเลือกอะตอมลิแกนด์ในโครงสร้างอ้างอิงด้วยนิพจน์ที่ต่างกัน ตรวจให้ชื่อและลำดับอะตอมตรงกัน รวมถึงอะตอมที่สมมูลกันด้วยสมมาตร ใช้ `fit: false` เมื่อพิกัดอยู่ในกรอบอ้างอิงเดียวกันแล้วเท่านั้น"
+      ]
+    },
+    "contact": {
+      "title": [
+        "Contacts",
+        "接触数",
+        "接触数",
+        "จำนวนคู่สัมผัส"
+      ],
+      "body": [
+        "Count unique pairs within `cutoff_A` between two groups. Use `pairs: atom` to count atom pairs or `pairs: residue` to count each residue pair once as soon as any two of its atoms are within the cutoff. An atom or residue cannot form a contact with itself.",
+        "2 群の間で距離が `cutoff_A` 以内のペアを数えます。`pairs: atom` では原子対、`pairs: residue` では残基対を数えます。残基間に複数の原子対が接触していても、その残基対は 1 回だけ数えます。同じ原子同士や同じ残基同士の組は除外します。周期境界下では最小イメージ規約を使います。",
+        "统计两组之间距离在 `cutoff_A` 以内的原子对或残基对。`pairs: atom` 按原子对计数。`pairs: residue` 按残基对计数，两个残基之间只要有一对原子满足距离条件，就记为一次接触。同一对只计一次，原子或残基与自身的接触不计入。",
+        "นับคู่ระหว่างสองกลุ่มที่มีระยะห่างไม่เกิน `cutoff_A` ใช้ `pairs: atom` เพื่อนับคู่อะตอม หรือ `pairs: residue` เพื่อนับคู่เรซิดิว แม้เรซิดิวสองตัวจะสัมผัสกันหลายตำแหน่งก็นับเป็นหนึ่งคู่ โปรแกรมไม่นับคู่ซ้ำหรือการจับคู่กับตัวเอง และใช้หลักภาพใกล้สุดในระบบแบบคาบ"
+      ]
+    },
+    "rg": {
+      "title": [
+        "Radius of gyration",
+        "回転半径",
+        "回转半径",
+        "รัศมีไจเรชัน"
+      ],
+      "body": [
+        "Use the radius of gyration (Å) to follow compaction or expansion of `group`. Choose `center: mass` for mass weighting or `center: geometry` to weight all atoms equally. Under periodic boundaries, choose a group that fits within one unambiguous periodic image.",
+        "`group` の各原子が中心からどれだけ広がっているかを回転半径（Å）で表します。値が小さいほど構造はコンパクトです。`center: mass` では質量で重み付けし、`center: geometry` では全原子を等しく扱います。周期境界下で複数の分子を選ぶ場合は、同じ周期像にまとめられる近接した分子を指定します。",
+        "用回转半径（Å）跟踪 `group` 的收缩或扩张。`center: mass` 按原子质量加权，`center: geometry` 对所有原子赋予相同权重。使用周期边界时，请选择能明确归入同一周期镜像的原子组。",
+        "รัศมีไจเรชัน (Å) บอกว่าอะตอมใน `group` กระจายตัวรอบจุดศูนย์กลางมากเพียงใด ค่ายิ่งน้อย โครงสร้างยิ่งกะทัดรัด ใช้ `center: mass` เพื่อถ่วงน้ำหนักตามมวล หรือ `center: geometry` เพื่อให้น้ำหนักอะตอมเท่ากัน หากเลือกหลายโมเลกุลในระบบแบบคาบ ให้เลือกกลุ่มที่อยู่ใกล้กันจนระบุภาพคาบร่วมกันได้ชัดเจน"
+      ]
+    },
+    "sasa": {
+      "title": [
+        "Solvent-accessible surface area",
+        "溶媒接触表面積",
+        "溶剂可及表面积",
+        "พื้นที่ผิวที่ตัวทำละลายเข้าถึงได้"
+      ],
+      "body": [
+        "Track solvent exposure in Å² with the Shrake–Rupley method. The default probe radius is 1.4 Å, with 240 points per atom. By default, all non-water atoms and all target atoms can occlude the surface. Set `occluders: all` to include water. PaCS-Q calculates the area before removing solvent from the saved trajectory.",
+        "Shrake–Rupley 法で `group` の溶媒接触表面積（SASA、Å²）を求めます。既定のプローブ半径は 1.4 Å で、各原子の球面にフィボナッチ格子で 240 点を配置します。\n\n既定では、対象原子と水以外のすべての原子を使って表面の露出を判定します。溶媒の水も含める場合は `occluders: all` を指定します。SASA は軌道から水やイオンを除く前に計算します。",
+        "用 Shrake–Rupley 法计算溶剂可及表面积（Å²）。默认探针半径为 1.4 Å，每个原子球面取 240 个点。计算遮挡时默认考虑所有非水原子和全部目标原子。将 `occluders` 设为 `all` 可把水分子也计算在内。表面积在去除轨迹中的溶剂之前计算。",
+        "คำนวณพื้นที่ผิวของ `group` ที่ตัวทำละลายเข้าถึงได้ (SASA, Å²) ด้วยวิธี Shrake–Rupley ค่าเริ่มต้นใช้โพรบรัศมี 1.4 Å และกระจายจุด 240 จุดบนผิวทรงกลมของแต่ละอะตอมตามแบบฟีโบนัชชี\n\nตามค่าเริ่มต้น โปรแกรมจะพิจารณาการบดบังผิวจากอะตอมในกลุ่มเป้าหมายและทุกอะตอมที่ไม่ใช่น้ำ หากต้องการรวมน้ำที่เป็นตัวทำละลายด้วย ให้ตั้ง `occluders: all` โปรแกรมจะคำนวณ SASA ก่อนตัดน้ำหรือไอออนออกจากวิถี"
+      ]
+    },
+    "signed_distance": {
+      "title": [
+        "Signed distance",
+        "符号付き距離",
+        "有符号距离",
+        "ระยะทางแบบมีเครื่องหมาย"
+      ],
+      "body": [
+        "Project the displacement from a reference to the center of `group` onto the normalized `axis`. Choose a reference group (`reference`) or a fixed point (`reference_point_A`). The result is in Å and changes sign as the group crosses the reference plane.\n\nFor a membrane, choose an axis normal to the plane, preferably along a reciprocal lattice vector. The axis stays fixed as the membrane tilts. PaCS-Q tracks the periodic images of the target and reference separately across cycles and restarts.",
+        "基準点から `group` の中心に向かうベクトルを、単位長さに正規化した `axis` に射影します（Å）。基準には原子群 `reference` の中心か、固定点 `reference_point_A` のどちらか一方を指定します。基準点を通り軸に垂直な面を横切ると、距離の符号が変わります。\n\n周期境界下では対象と基準の位置を別々に追跡し、再開時にも引き継ぎます。膜を扱う場合は、膜法線に沿った周期セルの逆格子軸を選びます。`axis` は固定されているため、膜が傾いても向きは変わりません。",
+        "用 `reference` 指定参考原子组，或用 `reference_point_A` 指定固定参考点。从参考位置指向 `group` 中心的位移在单位化的 `axis` 上的投影就是有符号距离，单位为 Å。目标穿过参考平面时，距离的正负号会改变。\n\n研究跨膜运动时，选择垂直于膜平面的轴，优先使用倒易晶格矢量的方向。该轴不会随膜的倾斜而转动。跨轮次或续跑时，程序分别跟踪目标和参考组的周期镜像。",
+        "ฉายเวกเตอร์จากจุดอ้างอิงไปยังจุดศูนย์กลางของ `group` บนแกน `axis` ที่ปรับความยาวเป็นหนึ่งหน่วย ผลลัพธ์มีหน่วยเป็น Å เลือกจุดอ้างอิงเพียงแบบเดียว ระหว่างจุดศูนย์กลางของกลุ่ม `reference` กับจุดคงที่ `reference_point_A` เครื่องหมายของระยะทางจะเปลี่ยนเมื่อกลุ่มเป้าหมายข้ามระนาบที่ผ่านจุดอ้างอิงและตั้งฉากกับแกน\n\nในระบบแบบคาบ โปรแกรมจะติดตามตำแหน่งของกลุ่มเป้าหมายและจุดอ้างอิงแยกกันแม้เมื่อรันงานต่อ สำหรับเยื่อหุ้ม ให้เลือกแกนของแลตทิซส่วนกลับที่ตั้งฉากกับเยื่อหุ้ม ทิศของ `axis` คงที่ จึงไม่เปลี่ยนตามความเอียงของเยื่อหุ้ม"
+      ]
+    },
+    "fm": {
+      "title": [
+        "FM projection",
+        "FM ベクトル場への射影",
+        "FM 投影",
+        "การฉายบนสนามเวกเตอร์ FM"
+      ],
+      "body": [
+        "For `N` ligand heavy atoms, the score is `S = dot(V, D) / (sqrt(N) * norm(V))` in Å. `V` is the predicted field and `D` is the ligand displacement after aligning the protein to the starting frame of this cycle. Only the protein atoms define the alignment. PaCS-Q selects the highest score even when all scores are negative. Each cycle has its own field, so compare poses across cycles with a separate observable.",
+        "予測ベクトル場を `V`、リガンド重原子の変位を `D`、重原子数を `N` とすると、射影スコア（Å）は `S = dot(V,D)/(sqrt(N)*norm(V))` です。タンパク質の主鎖を重ねた座標系で変位を計算し、リガンドだけの重ね合わせは行いません。\n\n`objective: maximize` を使います。すべてのスコアが 0 以下でも最大のフレームを選びます。",
+        "设配体有 `N` 个重原子，预测向量场为 `V`，蛋白质与本轮起始结构对齐后配体重原子的位移为 `D`。配体不单独拟合。得分为 `S = dot(V, D) / (sqrt(N) * norm(V))`，单位为 Å。即使所有得分都为负，也选择得分最高的帧。每轮的预测方向都可能变化，跨轮次比较构象时可另行记录距离或 RMSD。",
+        "ให้ `V` เป็นสนามเวกเตอร์ที่โมเดลทำนาย `D` เป็นการกระจัดของอะตอมหนักในลิแกนด์ และ `N` เป็นจำนวนอะตอมหนัก คะแนนการฉาย (Å) คำนวณจาก `S = dot(V,D)/(sqrt(N)*norm(V))` โดยวัดการกระจัดหลังซ้อนทับสายหลักของโปรตีนโดยไม่ซ้อนทับลิแกนด์แยกอีกครั้ง\n\nใช้ `objective: maximize` โปรแกรมจะเลือกเฟรมที่ได้คะแนนสูงสุด แม้ทุกเฟรมจะมีคะแนนไม่เกินศูนย์"
+      ]
+    }
+  },
+  "membrane": [
+    "For a membrane crossing, point `examples/membrane.yaml` to a solvated membrane system. Select atoms at similar heights along the membrane normal to define the reference plane. Use a short enough frame interval to follow the crossing.",
+    "膜透過を調べるには、`examples/membrane.yaml` に溶媒和した膜系のファイルを指定します。膜法線方向の位置がそろった原子群を参照面に選び、膜の通過を追える間隔でフレームを保存します。",
+    "研究跨膜运动时，在 `examples/membrane.yaml` 中指定已溶剂化的膜体系。用沿膜法向高度相近的原子定义参考平面，并缩短存帧间隔，以便观察穿越过程。",
+    "หากต้องการศึกษาการผ่านเยื่อหุ้ม ให้ระบุไฟล์ของระบบเยื่อหุ้มที่เติมตัวทำละลายแล้วใน `examples/membrane.yaml` เลือกอะตอมที่อยู่ในระนาบเดียวกันเป็นกลุ่มอ้างอิง และบันทึกเฟรมถี่พอที่จะติดตามการเคลื่อนที่ผ่านเยื่อหุ้มได้"
+  ],
+  "zero_title": [
+    "Use a pretrained model",
+    "事前学習済みモデルを使う",
+    "使用预训练模型",
+    "ใช้โมเดลที่ฝึกไว้ล่วงหน้า"
+  ],
+  "zero": [
+    "1. Prepare an AMBER topology, a matching starting state, a single-ligand SDF with the correct connectivity and stereochemistry, and a pretrained checkpoint. The model uses the current MD coordinates, so the SDF conformer need not match the starting pose.\n2. Select complete protein chains with `protein_selection` and one complete, noncovalently bound ligand residue with `ligand_selection`. Check that each protein residue has one N, CA and C backbone atom.\n3. Inspect `fm_cache/…/atom_map.json` after preparation. If connectivity and stereochemistry leave several chemically distinct matches, specify `mapping` explicitly.\n\nTo reuse a prepared graph, supply the matching `graph`, `graph_ligand` and `mapping` files. Load model and graph files only from trusted sources.",
+    "1. AMBER トポロジー、対応する初期状態、リガンド 1 分子の SDF、事前学習済みのチェックポイントを用意します。SDF には結合と立体化学を正しく記述します。予測には MD 中のリガンド座標を使うため、SDF の配座を初期構造に重ねる必要はありません。\n2. `protein_selection` でタンパク質の鎖全体を、`ligand_selection` で非共有結合性リガンド 1 残基の全原子を選びます。各タンパク質残基の主鎖原子（N、CA、C）に欠損や重複がないことを確認します。\n3. 準備後に `fm_cache/…/atom_map.json` で SDF とトポロジーの原子の対応を確認します。元素、結合、立体化学から化学的に異なる原子を区別できない場合は、`mapping` を指定します。\n\n既存のグラフを使う場合は、`graph`、`graph_ligand`、`mapping` に対応する 3 ファイルを指定します。",
+    "1. 准备 AMBER 拓扑、与之匹配的起始状态、含一个配体的 SDF 和预训练权重文件。核对 SDF 中的成键关系和立体化学。模型使用当前 MD 坐标，因此 SDF 中的配体构象无需与起始姿势一致。\n2. 用 `protein_selection` 选择完整的蛋白质链，用 `ligand_selection` 选择一个通过非共价作用结合的完整配体残基。检查每个蛋白质残基的主链原子 N、CA、C 是否齐全且各有一个。\n3. 准备完毕后，在 `fm_cache/…/atom_map.json` 中核对 SDF 与拓扑文件的原子对应关系。若根据成键关系和立体化学仍无法区分化学环境不同的原子，请用 `mapping` 指定映射。\n\n使用已生成的分子图时，请同时提供配套的 `graph`、`graph_ligand` 和 `mapping` 文件。模型和分子图文件请从可信来源获取。",
+    "1. เตรียมไฟล์โทโพโลยี AMBER สถานะตั้งต้นที่ตรงกัน ไฟล์ SDF ของลิแกนด์หนึ่งโมเลกุล และเช็กพอยต์ที่ฝึกไว้ล่วงหน้า ตรวจพันธะและสเตอริโอเคมีใน SDF โมเดลใช้พิกัดลิแกนด์จาก MD โดยตรง จึงไม่ต้องซ้อนโครงสร้างใน SDF ให้ตรงกับโครงสร้างตั้งต้น\n2. ใช้ `protein_selection` เลือกโปรตีนให้ครบทั้งสาย และ `ligand_selection` เลือกอะตอมทั้งหมดของลิแกนด์หนึ่งเรซิดิวที่ไม่ได้เชื่อมกับโปรตีนด้วยพันธะโคเวเลนต์ ตรวจว่าแต่ละเรซิดิวของโปรตีนมีอะตอมสายหลัก N, CA และ C ครบและไม่ซ้ำ\n3. หลังเตรียมระบบ ให้ตรวจการจับคู่อะตอมระหว่าง SDF กับโทโพโลยีใน `fm_cache/…/atom_map.json` หากข้อมูลธาตุ พันธะ และสเตอริโอเคมียังแยกอะตอมที่ต่างกันทางเคมีไม่ได้ ให้ระบุ `mapping` เอง\n\nหากมีกราฟที่เตรียมไว้แล้ว ให้ระบุไฟล์ `graph`, `graph_ligand` และ `mapping` จากชุดเดียวกัน"
+  ],
+  "ft_title": [
+    "Use a fine-tuned model",
+    "微調整したモデルを使う",
+    "使用微调模型",
+    "ใช้โมเดลที่ปรับจูนแล้ว"
+  ],
+  "ft": [
+    "After [fine-tuning in FM-Guidance](../../fm-guidance/docs/finetuning.md), point `checkpoint` to the new model and choose a new `output.directory`. Use `weights: raw` for TA-M2 and `weights: ema` for the pretrained epoch-400 model.",
+    "[FM-Guidance での微調整](../../fm-guidance/docs/finetuning.md)を終えたら、`checkpoint` を学習後のファイルに変更し、`output.directory` に別の保存先を指定します。TA-M2 には `weights: raw`、事前学習済みの epoch 400 モデルには `weights: ema` を使います。",
+    "用 [FM-Guidance 微调模型](../../fm-guidance/docs/finetuning.md)后，将 `checkpoint` 指向微调后的权重文件，并更换 `output.directory`。TA-M2 使用 `weights: raw`，预训练的 epoch-400 模型使用 `weights: ema`。",
+    "หลัง[ปรับจูนโมเดลด้วย FM-Guidance](../../fm-guidance/docs/finetuning.md) ให้เปลี่ยน `checkpoint` เป็นไฟล์ที่ได้จากการฝึก และตั้ง `output.directory` เป็นโฟลเดอร์ใหม่ ใช้ `weights: raw` สำหรับ TA-M2 และ `weights: ema` สำหรับโมเดลที่ฝึกล่วงหน้าถึง epoch 400"
+  ],
+  "observables_title": [
+    "Track distance and RMSD",
+    "距離や RMSD も記録する",
+    "同时记录距离和 RMSD",
+    "บันทึกระยะทางและ RMSD เพิ่มเติม"
+  ],
+  "observables": [
+    "Add `observables` to your YAML to record extra measurements in `progress.dat` without changing which frame is selected. For this example, adjust the pocket residue numbers, atom names and reference atom order to match your system.",
+    "`observables` で指定した値は `progress.dat` に記録され、フレームの選択には影響しません。次の例では、ポケットまでの距離と参照構造に対するリガンドの RMSD を記録します。残基番号、原子名、参照構造の原子順を対象に合わせてください。",
+    "在 YAML 中加入 `observables`，可以将其他测量值写入 `progress.dat`，同时保持原有的选帧规则。下例记录口袋距离和配体 RMSD。请按实际体系调整残基编号、原子名称和参考结构的原子顺序。",
+    "ค่าที่ระบุใน `observables` จะถูกบันทึกลงใน `progress.dat` โดยไม่มีผลต่อการเลือกเฟรม ตัวอย่างนี้บันทึกระยะถึงบริเวณจับและค่า RMSD ของลิแกนด์เทียบกับโครงสร้างอ้างอิง ปรับหมายเลขเรซิดิว ชื่ออะตอม และลำดับอะตอมในโครงสร้างอ้างอิงให้ตรงกับระบบที่ใช้"
+  ],
+  "citations": [
+    "[PaCS-Q references](../CITATION.cff) · [Third-party notices](../THIRD_PARTY_NOTICES.md)",
+    "[PaCS-Q の参考文献](../CITATION.cff) · [外部ソフトウェアのライセンス](../THIRD_PARTY_NOTICES.md)",
+    "[PaCS-Q 参考文献](../CITATION.cff) · [第三方软件许可](../THIRD_PARTY_NOTICES.md)",
+    "[เอกสารอ้างอิงของ PaCS-Q](../CITATION.cff) · [สัญญาอนุญาตของซอฟต์แวร์ภายนอก](../THIRD_PARTY_NOTICES.md)"
+  ],
+  "fm_resources": [
+    "**ESM-2 embeddings** for the pretrained and fine-tuned models can share a cache.\n\n- Set `PACSQ_ESM_CACHE` to reuse sequence embeddings. The default is `$XDG_CACHE_HOME/pacsq/esm2_t33_650M_UR50D` or `~/.cache/pacsq/esm2_t33_650M_UR50D`. Cache filenames are the SHA-256 hash of each chain sequence followed by `.pt`.\n- For new sequences, set `PACSQ_ESM_WEIGHTS` to a local ESM-2 650M weight file. YAML settings `esm_cache` and `esm_weights` take precedence.\n- To use precomputed embeddings directly, supply `embeddings` with one tensor per chain in receptor order, each with shape `(residues, 1280)`.",
+    "**ESM-2 埋め込みの指定**　事前学習済みモデルと微調整済みモデルで同じ埋め込みを使えます。\n\n- `PACSQ_ESM_CACHE` でキャッシュの場所を指定します。既定は `$XDG_CACHE_HOME/pacsq/esm2_t33_650M_UR50D` で、`XDG_CACHE_HOME` が未設定なら `~/.cache/pacsq/esm2_t33_650M_UR50D` です。ファイル名は各鎖のアミノ酸配列の SHA-256 に `.pt` を付けたものです。\n- 未計算の配列には `PACSQ_ESM_WEIGHTS` でローカルの ESM-2 650M の重みを指定します。YAML の `esm_cache` と `esm_weights` は環境変数より優先されます。\n- 計算済みのテンソルを直接渡すには `embeddings` を使います。受容体の鎖の順に、各鎖の残基数 × 1,280 のテンソルを用意します。",
+    "**ESM-2 嵌入**可在预训练和微调模型间复用。\n\n- 用 `PACSQ_ESM_CACHE` 指定序列缓存目录。默认位置是 `$XDG_CACHE_HOME/pacsq/esm2_t33_650M_UR50D`。未设置 `XDG_CACHE_HOME` 时，使用 `~/.cache/pacsq/esm2_t33_650M_UR50D`。每条链的缓存文件以氨基酸序列的 SHA-256 值命名，扩展名为 `.pt`。\n- 对尚无缓存的序列，用 `PACSQ_ESM_WEIGHTS` 指定本地 ESM-2 650M 权重文件。YAML 中的 `esm_cache` 和 `esm_weights` 优先于环境变量。\n- 如需直接读取已计算的嵌入，用 `embeddings` 指定文件。按受体链的顺序排列张量，每条链的维度为残基数 × 1,280。",
+    "**เวกเตอร์ฝังตัวของ ESM-2** ใช้ชุดเดียวกันได้ทั้งกับโมเดลที่ฝึกไว้ล่วงหน้าและโมเดลที่ปรับจูนแล้ว\n\n- ระบุตำแหน่งแคชด้วย `PACSQ_ESM_CACHE` ค่าเริ่มต้นคือ `$XDG_CACHE_HOME/pacsq/esm2_t33_650M_UR50D` หากไม่ได้ตั้ง `XDG_CACHE_HOME` โปรแกรมจะใช้ `~/.cache/pacsq/esm2_t33_650M_UR50D` ชื่อไฟล์คือค่า SHA-256 ของลำดับกรดอะมิโนแต่ละสายตามด้วย `.pt`\n- หากยังไม่ได้คำนวณเวกเตอร์สำหรับลำดับที่ใช้ ให้ระบุไฟล์น้ำหนัก ESM-2 650M ในเครื่องด้วย `PACSQ_ESM_WEIGHTS` ค่า `esm_cache` และ `esm_weights` ใน YAML มีผลเหนือค่าตัวแปรสภาพแวดล้อม\n- หากมีเทนเซอร์ที่คำนวณไว้แล้ว ให้ระบุไฟล์ใน `embeddings` เรียงเทนเซอร์ตามลำดับสายของโปรตีนตัวรับ โดยแต่ละสายมีขนาดจำนวนเรซิดิว × 1,280"
+  ],
+  "prompts": {
+    "env": [
+      "Create a virtual environment",
+      "仮想環境の作成",
+      "创建虚拟环境",
+      "สร้างสภาพแวดล้อมเสมือน"
+    ],
+    "config_check": [
+      "Replace the placeholders in `distance.yaml` before checking the file.",
+      "`distance.yaml` の必須項目を入力してから、設定を確認します。",
+      "填好 `distance.yaml` 中的必填项后，再检查配置。",
+      "กรอกข้อมูลที่จำเป็นใน `distance.yaml` แล้วตรวจสอบการตั้งค่า"
+    ],
+    "fm_make": [
+      "Create an FM configuration",
+      "FM 設定ファイルの作成",
+      "创建 FM 配置",
+      "สร้างไฟล์ตั้งค่า FM"
+    ],
+    "fm_edit": [
+      "Set the input paths, atom selections and device in `fm.yaml`. Prepare the system and start sampling with the following commands.",
+      "`fm.yaml` に入力パス、原子の選択式、デバイスを設定してから、以下のコマンドで系を準備し、計算を始めます。",
+      "在 `fm.yaml` 中填写输入路径、原子选择和计算设备。下方给出了配置示例和运行命令。",
+      "ระบุพาธไฟล์ กลุ่มอะตอม และอุปกรณ์ใน `fm.yaml` แล้วเตรียมระบบและเริ่มสุ่มตัวอย่างด้วยคำสั่งด้านล่าง"
+    ],
+    "view": [
+      "From the run directory, load the generated script in the VMD Tk Console.",
+      "結果ディレクトリで VMD を開き、Tk Console でスクリプトを読み込みます。",
+      "在结果目录中打开 VMD，在 Tk Console 中加载生成的脚本。",
+      "เปิด VMD ในโฟลเดอร์ผลลัพธ์ แล้วโหลดสคริปต์ใน Tk Console"
+    ],
+    "clean": [
+      "To free disk space, preview the temporary files below. Run `pacs_q_tool clean` to remove the listed files.",
+      "一時ファイルを確認し、削除する場合は `pacs_q_tool clean` を実行します。",
+      "如需释放磁盘空间，先用下面的命令查看临时文件列表。确认后可用 `pacs_q_tool clean` 删除列出的文件。",
+      "ดูรายชื่อไฟล์ชั่วคราวด้วยคำสั่งด้านล่าง หากต้องการลบไฟล์ในรายการ ให้รัน `pacs_q_tool clean`"
+    ],
+    "fm_ref": [
+      "See section 7 for pretrained and fine-tuned configurations.",
+      "事前学習済みモデルと微調整済みモデルの設定例は第 7 章にあります。",
+      "预训练和微调模型的配置示例见第 7 节。",
+      "ดูตัวอย่างการตั้งค่าโมเดลที่ฝึกไว้แล้วและโมเดลที่ปรับจูนในหัวข้อ 7"
+    ],
+    "sasa": [
+      "Atomic radii (Å)",
+      "原子半径（Å）",
+      "原子半径（Å）",
+      "รัศมีอะตอม (Å)"
+    ],
+    "resume_md": [
+      "Distance example",
+      "距離による選択",
+      "距离引导示例",
+      "ตัวอย่างการเลือกตามระยะทาง"
+    ],
+    "resume_fm": [
+      "FM example",
+      "FM による選択",
+      "FM 引导示例",
+      "ตัวอย่าง FM"
+    ]
+  }
+}

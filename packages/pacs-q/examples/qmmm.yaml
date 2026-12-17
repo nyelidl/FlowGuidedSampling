@@ -1,0 +1,5 @@
+system: {topology: demo_inputs/system.prmtop, coordinates: demo_inputs/init_nonperiodic.npz}
+sampling: {cycles: 2, candidates: 1, md_length_ps: 0.004}
+engine: {type: qmmm, executable: sander, launcher: [], md_input: tutorial_qmmm.in}
+selection: {type: rmsd, group: [0, 1, 2], reference: demo_inputs/ref.pdb}
+output: {directory: results_qmmm, trajectory_interval_ps: 0.002}

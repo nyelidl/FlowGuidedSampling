@@ -1,0 +1,28 @@
+system:
+  topology: inputs/system.prmtop
+  coordinates: inputs/initial_production_state.npz
+  atom_map: inputs/atom_map.json
+  ligand_structure: inputs/ligand.sdf
+guidance:
+  checkpoint: inputs/epoch_0400.pt
+  graph: inputs/heterograph.pt
+  graph_ligand: inputs/rdkit_ligand.pt
+  device: cuda
+  weights: ema
+  flow_time: 0.0
+  update_interval_ps: 1.0
+bias:
+  spring_constant_kcal_mol_A2: 50.0
+  pulling_speed_A_ps: 0.5
+simulation:
+  timestep_fs: 2.0
+  temperature_K: 300.0
+  friction_ps_inverse: 2.0
+  duration_ns: 5.0
+  seed: 838408704  # 5TI7 replica 1; generate separate seeds for other replicas
+  platform: CUDA
+output:
+  directory: results/5ti7
+  trajectory_interval_ps: 0.2
+  checkpoint_interval_ps: 20.0
+  export_atomic_field: false

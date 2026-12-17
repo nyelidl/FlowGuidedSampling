@@ -1,0 +1,5 @@
+# Run from the checkout root. All four application packages are local.
+./wheels/flowguidedsampling-1.0.0b1-py3-none-any.whl
+./wheels/fm_guidance-1.0.0rc1-py3-none-any.whl
+./wheels/pacs_q-2.0.0-py3-none-any.whl
+./wheels/fm_smd-0.1.0-py3-none-any.whl

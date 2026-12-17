@@ -1,0 +1,25 @@
+seed: 42
+training:
+  epochs: 1
+  physical_batch_size: 1
+  gradient_accumulation_steps: 1
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  gradient_clip: 0.5
+  ema_decay: 0.999
+  warmup_updates: 1
+  precision: fp32
+  checkpoint_updates: 1
+  milestone_epochs: [1]
+prepare:
+  manifest: data/smoke.csv
+  work_dir: smoke_prepared
+  esm_cache: esm_cache
+  verified_paths: data/verified_paths
+  blocks: 1
+paths:
+  manifest: data/smoke.csv
+  graphs: smoke_prepared/graphs
+  poses: smoke_prepared/poses
+  output: runs/smoke
+  device: cuda

@@ -1,0 +1,11 @@
+-r ../requirements.txt
+--only-binary torch,torch-cluster,torch-scatter
+--extra-index-url https://download.pytorch.org/whl/cu126
+--find-links https://data.pyg.org/whl/torch-2.11.0+cu126.html
+torch==2.11.0+cu126
+torch-cluster==1.6.3+pt211cu126
+torch-scatter==2.1.2+pt211cu126
+torch-geometric==2.8.1
+numpy==2.2.6
+ParmEd==4.3.1
+openmm[cuda12]==8.6.1

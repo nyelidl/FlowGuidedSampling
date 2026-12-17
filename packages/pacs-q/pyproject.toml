@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "PaCS-Q"
+dynamic = ["version"]
+description = "Selection-based molecular enhanced sampling"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = ["numpy>=1.26", "scipy>=1.10", "PyYAML>=6", "MDAnalysis>=2.9", "ParmEd>=4.3", "netCDF4>=1.6"]
+
+[project.optional-dependencies]
+openmm = ["OpenMM>=8.2"]
+fm = ["OpenMM>=8.2", "FM-Guidance==1.0.0rc1", "networkx>=3"]
+dev = ["pytest>=8"]
+
+[project.urls]
+Repository = "https://github.com/nyelidl/FlowGuidedSampling"
+"Third-party notices" = "https://github.com/nyelidl/FlowGuidedSampling/blob/main/packages/pacs-q/THIRD_PARTY_NOTICES.md"
+
+[project.scripts]
+pacs_q = "pacsq.cli:qmmm"
+pacs_q_md = "pacsq.cli:classical"
+pacs_q_fm = "pacsq.cli:fm"
+pacs_q_tool = "pacsq.cli:tool"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pacsq = ["native/*.in"]
+
+[tool.setuptools.dynamic]
+version = {attr = "pacsq.__version__"}

@@ -1,0 +1,47 @@
+seed: 42
+training:
+  epochs: 500
+  exposure_per_complex_per_epoch: 1
+  physical_batch_size: 4
+  gradient_accumulation_steps: 2
+  optimizer: AdamW
+  learning_rate: 0.0005
+  weight_decay: 0.0001
+  gradient_clip: 0.5
+  ema_decay: 0.999
+  warmup_updates: 2000
+  precision: fp32
+  checkpoint_updates: 5000
+  milestone_epochs: [1, 5, 10, 25, 50, 100, 200, 300, 400, 500]
+  source_model: ForceFM original Base_FM_Model
+  sigma_scaling: false
+  loss: M0.1 atomic velocity MSE
+  initialization: scratch
+pose_generation:
+  blocks: 25
+  epochs_per_block: 20
+  attempts_per_slot: 500
+  interpolation_points: 41
+  severe_clash_A: 1.5
+  category_fractions: {near_native: 0.20, local: 0.35, intermediate: 0.30, entrance: 0.15}
+  time_zero_fraction: 0.50
+evaluation:
+  short_restart_updates: 20
+  long_restart_updates: 200
+  restart_step: 0.05
+  flow_time: 0.0
+  recovery_rmsd_A: 2.0
+  native_contacts_min: 0.5
+
+# All user path settings resolve from the working directory.
+prepare:
+  manifest: data/train_effective.csv
+  work_dir: prepared
+  esm_cache: esm_cache
+  blocks: 25
+paths:
+  manifest: data/train_effective.csv
+  graphs: prepared/graphs
+  poses: prepared/poses
+  output: runs/pretrained
+  device: cuda

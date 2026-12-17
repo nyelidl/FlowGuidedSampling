@@ -1,0 +1,7 @@
+manifest: data/train_effective.csv
+work_dir: prepared
+esm_cache: esm_cache
+device: cpu
+blocks: 25
+# esm_weights: models/esm2_t33_650M_UR50D.pt
+# verified_paths: data/verified_paths

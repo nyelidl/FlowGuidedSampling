@@ -1,0 +1,7 @@
+checkpoint: checkpoints/epoch_0400.pt
+weights: ema
+device: cuda
+graph: prepared/graphs/heterograph_complex_id.pt
+graph_ligand: prepared/graphs/rdkit_ligand_complex_id.pt
+evaluation_bank: data/held_out_poses.npz
+output: runs/held_out_guidance.csv

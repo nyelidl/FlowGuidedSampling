@@ -1,0 +1,5 @@
+system: {topology: demo_inputs/system.prmtop, coordinates: demo_inputs/init.npz}
+sampling: {cycles: 2, candidates: 1, md_length_ps: 0.004}
+engine: {type: amber, executable: pmemd.cuda, md_input: tutorial_mm.in}
+selection: {type: distance, group1: [0], group2: [3]}
+output: {directory: results_amber, trajectory_interval_ps: 0.002}

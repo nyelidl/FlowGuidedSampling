@@ -1,0 +1,9 @@
+include README.md CHANGELOG.md CITATION.cff LICENSE THIRD_PARTY_NOTICES.md
+recursive-include LICENSES *.txt
+recursive-include configs *.yaml *.json
+recursive-include docs *.md
+recursive-include examples *.py *.md
+recursive-include tests *.py
+recursive-include models *.yaml *.md
+recursive-include checkpoints *.md
+global-exclude __pycache__ *.py[cod] *.pt *.pth *.npz

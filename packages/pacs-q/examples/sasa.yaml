@@ -1,0 +1,24 @@
+system:
+  topology: demo_inputs/system.prmtop
+  coordinates: demo_inputs/init.npz
+sampling:
+  cycles: 2
+  candidates: 2
+  md_length_ps: 0.008
+engine:
+  type: openmm
+  simulation:
+    ensemble: NVT
+    nonbonded_method: CutoffPeriodic
+  platform:
+    name: Reference
+selection:
+  type: sasa
+  group:
+  - 0
+  - 1
+  - 2
+output:
+  directory: results_sasa
+  trajectory_interval_ps: 0.002
+  strip_water: false

@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "Cite the PaCS-Q method and toolkit papers below. For FM-PaCS-MD, also cite the FlowGuidedSampling preprint."
+title: PaCS-Q
+type: software
+version: 2.0.0
+authors:
+  - family-names: Duan
+    given-names: Lian
+repository-code: "https://github.com/nyelidl/FlowGuidedSampling"
+license: MIT
+references:
+  - type: article
+    title: "Reaction Mechanism Path Sampling Based on Parallel Cascade Selection QM/MM Molecular Dynamics Simulation: PaCS-Q"
+    doi: 10.1021/acs.jctc.5c00169
+    authors:
+      - {family-names: Duan, given-names: Lian}
+      - {family-names: Hengphasatporn, given-names: Kowit}
+      - {family-names: Harada, given-names: Ryuhei}
+      - {family-names: Shigeta, given-names: Yasuteru}
+  - type: article
+    title: "PaCS-Q: Python Toolkits for Path Sampling in MD and QM/MM MD Simulation"
+    doi: 10.1021/acs.jcim.5c00936
+    authors:
+      - {family-names: Duan, given-names: Lian}
+      - {family-names: Hengphasatporn, given-names: Kowit}
+      - {family-names: Shigeta, given-names: Yasuteru}
+  - type: article
+    title: "Guiding enhanced sampling with local predictions from generative models"
+    authors:
+      - family-names: Duan
+        given-names: Lian
+        orcid: "https://orcid.org/0009-0001-6713-587X"
+      - family-names: Hengphasatporn
+        given-names: Kowit
+      - family-names: Shigeta
+        given-names: Yasuteru
+    journal: ChemRxiv
+    year: 2026
+    month: 12
+    doi: "10.26434/chemrxiv.15014108/v1"
+    url: "https://chemrxiv.org/doi/full/10.26434/chemrxiv.15014108/v1"

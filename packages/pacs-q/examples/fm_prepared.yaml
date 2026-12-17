@@ -1,0 +1,34 @@
+# Supply trusted local inputs from the 5TI7 replica. This template runs a one-frame smoke.
+system:
+  topology: inputs/system.prmtop
+  coordinates: inputs/initial_production_state.npz
+sampling:
+  cycles: 1
+  candidates: 1
+  md_length_ps: 0.2
+  seed_protocol: manuscript
+  system_id: 5ti7_7CQ_A_201
+  replica: 1
+engine:
+  type: openmm
+  simulation:
+    ensemble: NVT
+    temperature_K: 300
+    timestep_fs: 2.0
+    friction_ps_inverse: 2.0
+  platform:
+    name: CUDA
+    precision: mixed
+    deterministic_forces: true
+selection:
+  type: fm
+  checkpoint: inputs/epoch_0400.pt
+  ligand: inputs/ligand.sdf
+  mapping: inputs/atom_map.json
+  graph: inputs/heterograph.pt
+  graph_ligand: inputs/rdkit_ligand.pt
+  device: cuda
+  weights: ema
+output:
+  directory: results_5ti7_smoke
+  trajectory_interval_ps: 0.2

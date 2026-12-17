@@ -1,0 +1,10 @@
+checkpoint: checkpoints/epoch_0400.pt
+device: cuda
+weights: ema
+protein: data/protein.pdb
+ligand: data/ligand.sdf
+esm_cache: esm_cache
+coordinates: data/frame.npz
+flow_time: 0.0
+steps: 200
+output: runs/guide.npz

@@ -1,0 +1,32 @@
+system:
+  topology: demo_inputs/system.prmtop
+  coordinates: demo_inputs/init.npz
+sampling:
+  cycles: 2
+  candidates: 2
+  md_length_ps: 0.008
+engine:
+  type: openmm
+  simulation:
+    ensemble: NVT
+    nonbonded_method: CutoffPeriodic
+  platform:
+    name: Reference
+selection:
+  type: signed_distance
+  group:
+  - 3
+  - 4
+  - 5
+  reference:
+  - 0
+  - 1
+  - 2
+  axis:
+  - 0
+  - 0
+  - 1
+output:
+  directory: results_signed_distance
+  trajectory_interval_ps: 0.002
+  strip_water: false

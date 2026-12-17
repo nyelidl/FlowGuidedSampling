@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "FlowGuidedSampling"
+version = "1.0.0b1"
+description = "Flow matching for enhanced sampling of protein–ligand binding"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "FM-Guidance[train]==1.0.0rc1",
+    "PaCS-Q[fm]==2.0.0",
+    "FM-SMD==0.1.0",
+]
+
+[project.readme]
+content-type = "text/markdown"
+text = """
+# FlowGuidedSampling
+
+Use FM-Guidance to train a model and predict atomic directions.
+Run FM-PaCS-MD with PaCS-Q to select frames from short trajectories,
+or use FM-SMD to steer the ligand.
+
+The [FlowGuidedSampling installer](https://github.com/nyelidl/FlowGuidedSampling)
+sets up all three packages in one environment. Add `--example` to download
+the pretrained M2-Large weights and simulation inputs for 5TI7.
+"""
+
+[project.urls]
+Repository = "https://github.com/nyelidl/FlowGuidedSampling"
+
+[tool.setuptools]
+packages = []
+py-modules = []

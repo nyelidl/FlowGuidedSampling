@@ -1,0 +1,17 @@
+system:
+  topology: inputs/system.prmtop
+  coordinates: inputs/system.rst7
+sampling: {cycles: 100, candidates: 5, md_length_ps: 10.0}
+engine:
+  type: openmm
+  simulation: {ensemble: NVT, timestep_fs: 2.0, temperature_K: 300.0, friction_ps_inverse: 2.0}
+  platform: {name: CUDA, device_index: "0", precision: mixed, deterministic_forces: true}
+selection:
+  type: fm
+  checkpoint: inputs/finetuned.pt
+  protein_selection: protein
+  ligand_selection: resname LIG
+  ligand: inputs/ligand.sdf
+  weights: raw
+  device: cuda
+output: {directory: results_ft, trajectory_interval_ps: 0.2, strip_water: true, strip_ions: false}

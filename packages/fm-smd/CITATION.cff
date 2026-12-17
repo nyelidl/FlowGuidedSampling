@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use FM-SMD, cite the FlowGuidedSampling preprint below and acknowledge OpenMM."
+title: FM-SMD
+type: software
+version: 0.1.0
+authors:
+  - name: FM-SMD research project
+repository-code: "https://github.com/nyelidl/FlowGuidedSampling"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Guiding enhanced sampling with local predictions from generative models"
+  authors:
+    - family-names: Duan
+      given-names: Lian
+      orcid: "https://orcid.org/0009-0001-6713-587X"
+    - family-names: Hengphasatporn
+      given-names: Kowit
+    - family-names: Shigeta
+      given-names: Yasuteru
+  journal: ChemRxiv
+  year: 2026
+  month: 12
+  doi: "10.26434/chemrxiv.15014108/v1"
+  url: "https://chemrxiv.org/doi/full/10.26434/chemrxiv.15014108/v1"
+references:
+  - type: software
+    title: FM-Guidance
+    authors:
+      - name: FM-Guidance research project
+  - type: software
+    title: OpenMM
+    authors:
+      - name: OpenMM contributors
+    repository-code: "https://github.com/openmm/openmm"

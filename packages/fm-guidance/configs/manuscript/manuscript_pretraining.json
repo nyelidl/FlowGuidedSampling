@@ -1,0 +1,17 @@
+{
+  "source_model": "ForceFM Base_FM_Model",
+  "parameters": 36023298,
+  "initial_model_sha256": "1cef651e489ae902bebaeb5e6d18f082d5f7b966803bba04d881007b311768ad",
+  "config_sha256": "b1f8b248515cec2fbd017a79d018a844940bd343817f33dcb1d8f6d1cc5fdda9",
+  "effective_manifest_sha256": "5b709b97e6c5c0bbedfd0269edc474d98ed324eb0bf6b08f5fd700fc70e72cb7",
+  "seed": 42,
+  "physical_batch": 4,
+  "effective_batch": 8,
+  "epochs": 500,
+  "planned_updates": 120000,
+  "warmup_updates": 2000,
+  "loss": "atomic_velocity_MSE",
+  "sigma_scaling": false,
+  "precision": "fp32",
+  "validation_or_test_training_input": false
+}

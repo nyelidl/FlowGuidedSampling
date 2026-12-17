@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use FM-Guidance for training or prediction, cite the FlowGuidedSampling preprint below."
+title: FM-Guidance
+type: software
+version: 1.0.0rc1
+authors:
+  - name: FM-Guidance research project
+repository-code: "https://github.com/nyelidl/FlowGuidedSampling"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Guiding enhanced sampling with local predictions from generative models"
+  authors:
+    - family-names: Duan
+      given-names: Lian
+      orcid: "https://orcid.org/0009-0001-6713-587X"
+    - family-names: Hengphasatporn
+      given-names: Kowit
+    - family-names: Shigeta
+      given-names: Yasuteru
+  journal: ChemRxiv
+  year: 2026
+  month: 12
+  doi: "10.26434/chemrxiv.15014108/v1"
+  url: "https://chemrxiv.org/doi/full/10.26434/chemrxiv.15014108/v1"
+references:
+  - type: software
+    title: ForceFM
+    authors:
+      - {family-names: Guo, given-names: Huanlei}
+      - {family-names: Liu, given-names: Song}
+      - {family-names: Jing, given-names: Bingyi}
+    repository-code: "https://github.com/Guhuary/ForceFM"
+    commit: 172e565290c1d3214979c4d73347496de701b53a
+  - type: software
+    title: DiffDock
+    authors:
+      - {family-names: Corso, given-names: Gabriele}
+      - {family-names: Stärk, given-names: Hannes}
+      - {family-names: Jing, given-names: Bowen}
+    repository-code: "https://github.com/gcorso/DiffDock"
+  - type: article
+    title: Flow Matching on General Geometries
+    authors:
+      - {family-names: Chen, given-names: Ricky T. Q.}
+      - {family-names: Lipman, given-names: Yaron}
+    url: "https://arxiv.org/abs/2302.03660"

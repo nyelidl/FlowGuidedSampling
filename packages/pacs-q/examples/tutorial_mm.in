@@ -1,0 +1,5 @@
+Two-step classical tutorial
+&cntrl
+ imin=0, ntx=1, irest=0, nstlim=2, dt=0.002, ntwx=1, ntpr=1, ntb=1,
+ ntc=1, ntf=1, ntt=3, temp0=300.0, tempi=300.0, gamma_ln=2.0, cut=9.0,
+/

@@ -1,0 +1,33 @@
+schema_version: 1
+package: FM-Guidance
+architecture:
+  name: M2-Large-compatible
+  parameter_count: 36023298
+  convolution_blocks: 6
+  scalar_channels: 60
+  vector_channels: 12
+  time_features: 64
+  esm_features: 1280
+  weight_dtype: float32
+  sigma_scaling: false
+serialization: PyTorch state dictionaries for inference and fine-tuning
+runtime_dependencies:
+- torch
+- torch-geometric
+- torch-cluster
+- torch-scatter
+- e3nn
+- rdkit
+acquisition: Run the FlowGuidedSampling installer with --example to download
+  5TI7_initial_epoch400.zip from GitHub release v1.0.0-beta.1.
+models:
+- id: M2-Large/periodic/epoch_0400.pt
+  filename: epoch_0400.pt
+  sha256: 81422d58d81c5b6cc85a7106c1d7d6cf6388c106bbeb8c6d7c1da13840c829e6
+  bytes: 288355135
+  state_keys:
+  - model
+  - ema
+  recommended_weights: ema
+  training_provenance: M2-Large pretraining, epoch 400
+  role: inference and fine-tuning

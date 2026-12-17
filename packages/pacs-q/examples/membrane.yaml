@@ -1,0 +1,14 @@
+system: {topology: inputs/membrane.prmtop, coordinates: inputs/membrane.rst7}
+sampling: {cycles: 20, candidates: 5, md_length_ps: 10.0}
+engine:
+  type: openmm
+  simulation: {ensemble: NVT, timestep_fs: 2.0, temperature_K: 300.0, friction_ps_inverse: 2.0}
+  platform: {name: CUDA, precision: mixed}
+selection:
+  type: signed_distance
+  objective: minimize
+  group: ":LIG"
+  reference: ":POPC@P"
+  axis: [0.0, 0.0, 1.0]
+  periodic: true
+output: {directory: results_membrane, trajectory_interval_ps: 0.2}

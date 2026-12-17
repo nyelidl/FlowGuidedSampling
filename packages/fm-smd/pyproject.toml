@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "FM-SMD"
+version = "0.1.0"
+description = "Adaptive geometric flow matching guidance for OpenMM steered molecular dynamics"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = ["FM-Guidance==1.0.0rc1", "openmm>=8.2,<9", "numpy>=1.26", "rdkit>=2024.3", "pyyaml>=6"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "scipy>=1.11", "psutil>=5"]
+
+[project.urls]
+Repository = "https://github.com/nyelidl/FlowGuidedSampling"
+"Third-party notices" = "https://github.com/nyelidl/FlowGuidedSampling/blob/main/packages/fm-smd/THIRD_PARTY_NOTICES.md"
+
+[project.scripts]
+fm-smd = "fm_smd.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
